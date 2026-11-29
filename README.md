@@ -4,7 +4,9 @@ Aplicación para **Pescadería Calimar** desarrollada en el curso **IF-6100 Aná
 
 Sicofri reemplaza el registro en papel del inventario: controla las existencias de las **6 ubicaciones** (5 congeladores en Puntarenas y 1 cámara en San José), registra los traslados entre ellas, avisa al Jefe cuando un producto está próximo a caducar y organiza los pedidos y viajes de entrega a hoteles y restaurantes.
 
-> **Estado actual (30/11/2026):** la **API está completa y probada** (43 endpoints, 10 módulos). Falta la **aplicación móvil .NET MAUI**. Ver [Pendientes](#12-pendientes-y-próximos-pasos).
+> **Estado actual (28/11/2026):** la **API está completa, probada y publicada en Azure** (43 endpoints, 10 módulos), con la base de datos en Neon. Falta la **aplicación móvil .NET MAUI**. Ver [Despliegue](#13-despliegue-en-la-nube) y [Pendientes](#12-pendientes-y-próximos-pasos).
+>
+> **API en producción:** `https://sicofri-api-calimar.azurewebsites.net` (Swagger en `/swagger`).
 
 ---
 
@@ -22,7 +24,8 @@ Sicofri reemplaza el registro en papel del inventario: controla las existencias 
 10. [Arquitectura y convenciones](#10-arquitectura-y-convenciones)
 11. [Trabajo con Git](#11-trabajo-con-git)
 12. [Pendientes y próximos pasos](#12-pendientes-y-próximos-pasos)
-13. [Solución de problemas comunes](#13-solución-de-problemas-comunes)
+13. [Despliegue en la nube](#13-despliegue-en-la-nube)
+14. [Solución de problemas comunes](#14-solución-de-problemas-comunes)
 
 ---
 
@@ -142,7 +145,7 @@ Clic derecho en el proyecto `Sicofri.API` → **Administrar secretos de usuario*
 
 > En las rutas de JSON usar barras normales `/` (o dobles `\\`). Una sola barra invertida `\` rompe el archivo.
 
-> Al subir la API a un servidor real hay que generar **otra** clave JWT y otra contraseña de Jefe, y configurarlas como variables de entorno del servidor.
+> Estos secretos son **solo para la computadora de desarrollo**. La API publicada en Azure usa **otros** valores (otra clave JWT, otra contraseña de Jefe y la base de Neon), configurados como variables de entorno. Ver [sección 13](#13-despliegue-en-la-nube).
 
 ---
 
@@ -155,6 +158,15 @@ El proyecto de Firebase se llama **Sicofri Calimar** (console.firebase.google.co
 3. Moverlo a `C:\Proyectos\Secretos\` (fuera del repositorio) y renombrarlo `sicofri-firebase.json`.
    - Activar **Ver → Mostrar → Extensiones de nombre de archivo** en el Explorador. Si no, el archivo puede quedar como `sicofri-firebase.json.json` y la API no lo encuentra.
 4. Poner la ruta en los secretos (sección 4).
+
+La API acepta la llave de dos formas (ver `Services/FirebaseNotificador.cs`):
+
+| Configuración | Dónde se usa |
+| --- | --- |
+| `Firebase:RutaCredenciales` | Desarrollo: ruta al archivo JSON |
+| `Firebase:CredencialesBase64` | Nube: el contenido del JSON convertido a Base64, como variable de entorno (sección 13) |
+
+Si existen las dos, se usa la de Base64.
 
 Al arrancar la API, la consola debe mostrar `Firebase inicializado correctamente.`
 
@@ -508,12 +520,13 @@ Pasos técnicos para la app:
 - Leer los errores con `ErrorResponse` y mostrar `mensaje` al usuario.
 - Mostrar `"San José"` con `ProvinciaExtensiones.NombreParaMostrar()` y los números con `NumeroPedido` / `NumeroViaje`.
 - **Firebase en la app:** registrar la app Android en el proyecto *Sicofri Calimar*, descargar `google-services.json` y, al iniciar sesión, llamar a `PUT /api/auth/dispositivo` con el token del celular (y con `null` al cerrar sesión). Recién ahí se puede probar el push de punta a punta.
-- El emulador de Android no ve `localhost` de la PC: usar `https://10.0.2.2:<puerto>` o publicar la API.
+- La app debe apuntar a la API publicada: `https://sicofri-api-calimar.azurewebsites.net`. Así funciona igual en el emulador, en un celular real y en la presentación. (Para probar contra la API local, el emulador no ve `localhost` de la PC: habría que usar `https://10.0.2.2:<puerto>`.)
 
 ### 12.2 Otros pendientes
 
 - Proyecto **`Sicofri.Tests`** (xUnit) para las reglas críticas: cálculo de caducidad, traslados, descuento y devolución de kilos en pedidos.
-- **Despliegue** de la API y PostgreSQL en la nube, con secretos como variables de entorno.
+- Reemplazar los métodos marcados como obsoletos en `FirebaseNotificador.cs` (`GoogleCredential.FromJson`/`FromFile` y `MulticastMessage.Tokens`). Hoy funcionan y solo generan advertencias al compilar.
+- Si la UCR lo permite, pedir cuota para un plan mayor o ajustar costos según el crédito disponible (ver 13.6).
 
 ### 12.3 Mejoras futuras (documentadas, no requeridas)
 
@@ -523,7 +536,151 @@ Pasos técnicos para la app:
 
 ---
 
-## 13. Solución de problemas comunes
+## 13. Despliegue en la nube
+
+### 13.1 Arquitectura
+
+```
+App MAUI (celular)  ──HTTPS──▶  API en Azure App Service  ──SSL──▶  PostgreSQL en Neon
+                                         │
+                                         └──▶ Firebase Cloud Messaging (avisos al Jefe)
+```
+
+| Pieza | Servicio | Datos |
+| --- | --- | --- |
+| API | **Azure App Service** (suscripción *Azure for Students* de la UCR) | Grupo de recursos `sicofri-api-calimar_group`, aplicación `sicofri-api-calimar`, plan `sicofri-plan` (Linux, **B1**, región **West US**) |
+| Base de datos | **Neon** (PostgreSQL, plan gratuito) | Proyecto `sicofri`, base `sicofri`, región este de EE. UU. |
+| Notificaciones | **Firebase** | Proyecto *Sicofri Calimar* |
+
+- **URL de la API:** `https://sicofri-api-calimar.azurewebsites.net`
+- **Swagger:** `https://sicofri-api-calimar.azurewebsites.net/swagger`
+
+El plan **B1** tiene la opción *Siempre activo*, necesaria para que el revisor de caducidades corra todos los días a las 6:00 a. m. Su costo se descuenta del crédito de Azure for Students.
+
+### 13.2 Variables de entorno de la API
+
+Se configuran en el portal de Azure: `sicofri-api-calimar` → **Configuración → Variables de entorno → Configuración de la aplicación**. En Azure, la jerarquía de configuración se escribe con **doble guion bajo** (`Jwt__Clave` equivale a `Jwt:Clave`).
+
+| Nombre | Contenido |
+| --- | --- |
+| `ConnectionStrings__SicofriDb` | Cadena de conexión de Neon en formato .NET, en una sola línea y **sin comillas**: `Host=...;Database=sicofri;Username=...;Password=...;SSL Mode=Require;Channel Binding=Require` |
+| `Jwt__Clave` | Clave JWT de producción (distinta a la de desarrollo) |
+| `JefeInicial__Contrasena` | Contraseña del Jefe en producción (mínimo 8 caracteres) |
+| `Firebase__CredencialesBase64` | Llave de Firebase convertida a Base64 |
+| `HabilitarSwagger` | `true` para tener Swagger en producción; `false` para ocultarlo |
+
+> Los valores reales **no están en este repositorio**. Se entregan en persona o por un medio privado. Nunca subirlos a GitHub ni enviarlos por grupos de chat.
+
+Comprobar los nombres sin mostrar los valores (Cloud Shell):
+
+```
+az webapp config appsettings list --resource-group sicofri-api-calimar_group --name sicofri-api-calimar --query "[].name" -o tsv
+```
+
+Convertir la llave de Firebase a Base64 (PowerShell de Windows; se copia al portapapeles):
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\Proyectos\Secretos\sicofri-firebase.json")) | Set-Clipboard
+```
+
+### 13.3 Publicar una nueva versión de la API
+
+Desde Visual Studio, con una cuenta que tenga acceso al grupo de recursos:
+
+1. Clic derecho en `Sicofri.API` → **Publicar**.
+2. Si el perfil ya existe (`Properties/PublishProfiles/`), solo presionar **Publicar**. Si no: **Azure → Azure App Service (Linux)** → suscripción *Azure for Students* → `sicofri-api-calimar` → Finalizar → Publicar.
+3. En la ventana Salida debe aparecer `La implementación de ZIP se realizó correctamente.`
+
+Al final, Visual Studio puede mostrar el error *"No se puede actualizar la configuración web de App Service..."*. **Se puede ignorar**: el código sí se publicó. El comando de inicio ya está configurado en Azure (`dotnet Sicofri.API.dll`).
+
+### 13.4 Migraciones en producción
+
+Las migraciones **no se aplican solas** al publicar. Cuando se agrega una migración nueva, se aplica a Neon **antes** de publicar la API que la necesita, desde la Consola del Administrador de paquetes:
+
+```
+Update-Database -Connection "CADENA_DE_NEON"
+```
+
+Esto no modifica la base local. Comprobar en el **SQL Editor** de Neon:
+
+```sql
+SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY "MigrationId";
+```
+
+El usuario `jefe` **no lo crea la migración**: lo crea la API la primera vez que arranca con la base vacía, usando `JefeInicial__Contrasena`.
+
+### 13.5 Ver los registros de la API
+
+En **Cloud Shell** (portal de Azure, ícono `>_`):
+
+```
+az webapp log tail --resource-group sicofri-api-calimar_group --name sicofri-api-calimar
+```
+
+Al arrancar bien deben aparecer `Firebase inicializado correctamente.`, la revisión de caducidades y `Próxima revisión de caducidades en X horas`. Salir con `Ctrl + C`.
+
+Si la API se cae al arrancar, el error completo queda en el archivo más reciente terminado en `_default_docker.log`, que se puede abrir en el navegador:
+
+```
+https://sicofri-api-calimar.scm.azurewebsites.net/api/logs/docker
+```
+
+Buscar `Unhandled exception` dentro del archivo.
+
+Otros comandos útiles:
+
+```
+az webapp restart --resource-group sicofri-api-calimar_group --name sicofri-api-calimar
+az webapp show --resource-group sicofri-api-calimar_group --name sicofri-api-calimar --query state
+```
+
+### 13.6 Reglas de la suscripción de la UCR
+
+La suscripción *Azure for Students* de la UCR tiene restricciones que hay que respetar al crear cualquier recurso nuevo:
+
+**Regiones permitidas** (pueden variar por cuenta; consultar con el comando de abajo): `westus`, `northcentralus`, `brazilsouth`, `spaincentral`, `belgiumcentral`. Además, el plan B1 solo tuvo **cuota** en `westus`.
+
+```
+az policy assignment list --disable-scope-strict-match --query "[].{nombre:displayName, parametros:parameters}" -o json
+```
+
+**Etiquetas obligatorias** en todo recurso (si falta una, Azure rechaza la creación):
+
+| Etiqueta | Valor usado |
+| --- | --- |
+| `Proyecto` | `Sicofri` |
+| `UnidadOrganizacional` | `Sede Del Pacifico` |
+| `CentroCostos` | `IF-6100` |
+| `ClasificacionDatos` | `Interno` |
+| `Entorno` | `Produccion` |
+| `FechaCreacion` | `2026-11-27` |
+| `Responsable` | `Anthony Obregon` |
+
+Crear recursos con **comandos de una sola línea** en Cloud Shell es más confiable que el formulario del portal, que borra las etiquetas al cambiar la región. Así se crearon el plan y la aplicación:
+
+```
+az appservice plan create --resource-group sicofri-api-calimar_group --name sicofri-plan --location westus --is-linux --sku B1 --tags Proyecto=Sicofri "UnidadOrganizacional=Sede Del Pacifico" CentroCostos=IF-6100 ClasificacionDatos=Interno Entorno=Produccion FechaCreacion=2026-11-27 "Responsable=Anthony Obregon"
+
+az webapp create --resource-group sicofri-api-calimar_group --plan sicofri-plan --name sicofri-api-calimar --runtime "DOTNETCORE:10.0" --tags Proyecto=Sicofri "UnidadOrganizacional=Sede Del Pacifico" CentroCostos=IF-6100 ClasificacionDatos=Interno Entorno=Produccion FechaCreacion=2026-11-27 "Responsable=Anthony Obregon"
+
+az webapp config set --resource-group sicofri-api-calimar_group --name sicofri-api-calimar --linux-fx-version "DOTNETCORE|10.0" --always-on true --startup-file "dotnet Sicofri.API.dll"
+
+az webapp update --resource-group sicofri-api-calimar_group --name sicofri-api-calimar --https-only true
+
+az webapp log config --resource-group sicofri-api-calimar_group --name sicofri-api-calimar --docker-container-logging filesystem
+```
+
+> El Cloud Shell de la cuenta abre en **PowerShell**: los comandos deben ir en **una sola línea** (la barra `\` para continuar líneas es de Bash y no funciona ahí).
+
+### 13.7 Acceso para otros integrantes
+
+- **Azure:** grupo de recursos `sicofri-api-calimar_group` → **Control de acceso (IAM)** → Agregar asignación de roles → **Colaborador** → correo de la UCR del integrante.
+- **Neon:** en la consola de Neon, invitar al integrante al proyecto, o entregarle la cadena de conexión por un medio privado.
+- **Firebase:** Configuración del proyecto → Usuarios y permisos → Agregar miembro (rol *Editor*).
+
+---
+
+## 14. Solución de problemas comunes
 
 | Síntoma | Causa | Solución |
 | --- | --- | --- |
@@ -540,6 +697,14 @@ Pasos técnicos para la app:
 | Errores raros de archivos bloqueados | Proyecto dentro de OneDrive | Moverlo a `C:\Proyectos` |
 | Swagger no se abre solo | `launchBrowser` desactivado | En `launchSettings.json`: `"launchBrowser": true`, `"launchUrl": "swagger"` |
 | Un filtro de Swagger pide números en vez de nombres | Falta configurar los enums para OpenAPI | Ya resuelto con `ConfigureHttpJsonOptions` en `Program.cs` |
+| Azure: *"Resource ... was disallowed by Azure ... best available regions"* | Región no permitida por la suscripción | Usar una de las regiones de la sección 13.6 |
+| Azure: *"La directiva no permitió el recurso ... Tag obligatoria"* | Faltan etiquetas de la UCR | Agregar las 7 etiquetas (sección 13.6) a **todos** los recursos |
+| Azure: *"Operation cannot be completed without additional quota"* | Sin cuota para ese plan en esa región | Probar otra región permitida, usar el plan F1, o pedir cuota en `aka.ms/azure-quota` |
+| Cloud Shell: *"Missing expression after unary operator '--'"* | Comando de Bash con `\` en PowerShell | Escribir el comando en una sola línea |
+| `503 Service Unavailable` en la API publicada | La API se cae al arrancar | Revisar `_default_docker.log` (sección 13.5) y buscar `Unhandled exception` |
+| *"Format of the initialization string does not conform to specification"* | La cadena de Neon en Azure tiene comillas, espacios o texto de más | Editar `ConnectionStrings__SicofriDb`: una sola línea, sin comillas |
+| Visual Studio: *"No se puede actualizar la configuración web de App Service"* al publicar | Visual Studio no pudo ajustar el comando de inicio | Ignorar si dice *"La implementación de ZIP se realizó correctamente"* |
+| `Could not find file ... sicofri-firebase.json` al generar el Base64 | El archivo tiene doble extensión | Usar el nombre real (`sicofri-firebase.json.json`) o renombrarlo con las extensiones visibles |
 
 ---
 
