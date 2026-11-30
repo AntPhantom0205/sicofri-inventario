@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../Sicofri.App/Sicofri.App.csproj" Id="a313b25a-6d86-4ca0-9365-48e3a60735d1" />
   <Project Path="../Sicofri.Shared/Sicofri.Shared.csproj" />
   <Project Path="Sicofri.API/Sicofri.API.csproj" />
 </Solution>
