@@ -1,24 +1,31 @@
-﻿namespace Sicofri.App
+﻿using Sicofri.App.Services;
+using Sicofri.Shared.Dtos.Auth;
+
+namespace Sicofri.App;
+
+// PRUEBA TEMPORAL:se borra en la Fase A3, cuando exista la pantalla de login.
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
+    private async void OnCounterClicked(object? sender, EventArgs e)
+    {
+        var api = IPlatformApplication.Current!.Services.GetRequiredService<IApiClient>();
+
+        try
         {
-            InitializeComponent();
+            await api.PostAsync<LoginRequest, LoginResponse>(
+                "api/auth/login", new LoginRequest("usuario_de_prueba", "contrasena_falsa"));
+
+            await DisplayAlertAsync("Resultado", "Inició sesión (no debería pasar con datos falsos).", "OK");
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        catch (ApiException ex)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await DisplayAlertAsync("Respuesta de la API",
+                $"Código: {(int?)ex.CodigoEstado}\nMensaje: {ex.Message}", "OK");
         }
     }
-}
+}//Fin de la clase MainPage
