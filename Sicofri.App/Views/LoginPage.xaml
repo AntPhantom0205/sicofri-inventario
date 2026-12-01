@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="16"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="420">
+            <!-- Encabezado -->
+            <Image Source="logo_calimar.png"
+             HeightRequest="220"
+             Aspect="AspectFit"
+             HorizontalOptions="Center" />
+             <Label Text="Sicofri"
+             FontSize="40" FontAttributes="Bold"
+             TextColor="{StaticResource Primary}"
+             HorizontalOptions="Center" />
+            <Label Text="Sistema de Control de Inventario de Productos Congelados"
+                FontSize="15"
+                TextColor="{StaticResource Tertiary}"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Margin="0,0,0,10" />
+            <!-- Tarjeta del formulario -->
+            <Border BackgroundColor="{StaticResource FondoTarjeta}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Iniciar sesión"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource Tertiary}" />
+
+                    <Label Text="Nombre de usuario" FontAttributes="Bold" />
+                    <Entry Text="{Binding NombreUsuario}"
+                           Placeholder="Ingrese su usuario"
+                           IsSpellCheckEnabled="False"
+                           IsTextPredictionEnabled="False"
+                           BackgroundColor="White" />
+
+                    <Label Text="Contraseña" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry Text="{Binding Contrasena}"
+                               IsPassword="{Binding OcultarContrasena}"
+                               Placeholder="Ingrese su contraseña"
+                               ReturnCommand="{Binding IniciarSesionCommand}"
+                               BackgroundColor="White" />
+                        <Button Grid.Column="1"
+                                Text="{Binding TextoBotonContrasena}"
+                                Command="{Binding AlternarContrasenaCommand}"
+                                BackgroundColor="White"
+                                TextColor="{StaticResource Primary}"
+                                BorderColor="{StaticResource Primary}"
+                                BorderWidth="1"
+                                WidthRequest="90" />
+                    </Grid>
+
+                    <Label Text="¿Olvidó su contraseña?"
+                              TextColor="{StaticResource Primary}"
+                              TextDecorations="Underline"
+                              HorizontalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OlvidoContrasenaCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <!-- Mensaje de error en el login -->
+                    <Label Text="{Binding MensajeError}"
+                           IsVisible="{Binding TieneError}"
+                           TextColor="{StaticResource Alerta}" />
+
+                    <Button Text="Iniciar sesión"
+                            Command="{Binding IniciarSesionCommand}"
+                            Margin="0,10,0,0" />
+
+                    <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                                       IsVisible="{Binding EstaOcupado}"
+                                       Color="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

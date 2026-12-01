@@ -43,14 +43,32 @@ public class SesionService : ISesionService
     public async Task GuardarAsync(LoginResponse sesion)
     {
         Actual = sesion;
-        string json = JsonSerializer.Serialize(sesion, ApiClient.OpcionesJson);
-        await SecureStorage.Default.SetAsync(ClaveSesion, json);
-    }
+
+        try
+        {
+            string json = JsonSerializer.Serialize(sesion, ApiClient.OpcionesJson);
+            await SecureStorage.Default.SetAsync(ClaveSesion, json);
+        }
+        catch
+        {
+            // Si el almacenamiento cifrado no esta disponible, la sesion sigue activa en memoria;
+            // solo que no se recordara al cerrar la app.
+        }
+    }//Fin del metodo GuardarAsync
 
     public Task CerrarAsync()
     {
         Actual = null;
-        SecureStorage.Default.Remove(ClaveSesion);
+
+        try
+        {
+            SecureStorage.Default.Remove(ClaveSesion);
+        }
+        catch
+        {
+            // Nada que borrar o almacenamiento no disponible.
+        }
+
         return Task.CompletedTask;
-    }
+    }//Fin del metodo CerrarAsync
 }//Fin de la clase SessionService

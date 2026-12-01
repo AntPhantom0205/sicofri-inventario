@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.InicioPage"
+             x:DataType="vm:InicioViewModel"
+             Title="Inicio">
+
+    <VerticalStackLayout Padding="24" Spacing="12">
+        <Label Text="{Binding Saludo}"
+               FontSize="24" FontAttributes="Bold"
+               TextColor="{StaticResource Tertiary}" />
+        <Label Text="{Binding Rol}" FontSize="16" />
+
+        <Border BackgroundColor="{StaticResource FondoTarjeta}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                Padding="16" Margin="0,12,0,0">
+            <Label Text="Use el menú (☰) para acceder a los módulos. Aquí se mostrará el resumen del inventario de las 6 ubicaciones." />
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

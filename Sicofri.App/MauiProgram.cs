@@ -1,6 +1,7 @@
-﻿using CommunityToolkit.Mvvm;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using Sicofri.App.Services;
+using Sicofri.App.ViewModels;
+using Sicofri.App.Views;
 
 namespace Sicofri.App;
 
@@ -17,11 +18,21 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        //Servicios de Sicofri
-        // Singleton: una sola instancia mientras la app este abierta.
-        // La sesion y la conexion con la API se comparten entre todas las pantallas.
+        //Servicios (una instancia para toda la app)
         builder.Services.AddSingleton<ISesionService, SesionService>();
         builder.Services.AddSingleton<IApiClient, ApiClient>();
+        builder.Services.AddSingleton<INavegacionService, NavegacionService>();
+
+        //Shell 
+        builder.Services.AddSingleton<AppShell>();
+
+        //Pantallas y ViewModels (una instancia nueva cada vez
+        //que se abren)
+        builder.Services.AddTransient<LoginPage>();
+        builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<InicioPage>();
+        builder.Services.AddTransient<InicioViewModel>();
+        builder.Services.AddTransient<PendientePage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

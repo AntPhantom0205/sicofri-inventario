@@ -1,14 +1,70 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="Sicofri.App.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Sicofri.App"
-    Title="Sicofri.App">
+<Shell x:Class="Sicofri.App.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Sicofri.App.Views"
+       Shell.FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Title="Sicofri">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Encabezado del menú: nombre y rol del usuario -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20,30,20,20" Spacing="4"
+                             BackgroundColor="{StaticResource Primary}">
+            <Label Text="Sicofri" FontSize="26" FontAttributes="Bold" TextColor="White" />
+            <Label x:Name="LblNombre" FontSize="16" TextColor="White" />
+            <Label x:Name="LblRol" FontSize="13" TextColor="{StaticResource Secondary}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
 
+    <!-- Login: no aparece en el menú -->
+    <ShellContent Route="login"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <!-- Opciones del menú (su visibilidad se ajusta según el rol en AppShell.xaml.cs) -->
+    <FlyoutItem x:Name="ItemInicio" Title="Inicio" Route="inicio">
+        <ShellContent ContentTemplate="{DataTemplate views:InicioPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemProductos" Title="Productos e inventario" Route="productos">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemTraslados" Title="Traslados" Route="traslados">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemClientes" Title="Clientes" Route="clientes">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemPedidos" Title="Pedidos" Route="pedidos">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemViajes" Title="Viajes" Route="viajes">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemMisEntregas" Title="Mis entregas" Route="misentregas">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemNotificaciones" Title="Notificaciones" Route="notificaciones">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemUsuarios" Title="Usuarios" Route="usuarios">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion">
+        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+    </FlyoutItem>
+
+    <!-- Acción (no es una pantalla) -->
+    <MenuItem Text="Cerrar sesión" Clicked="OnCerrarSesionClicked" />
 </Shell>
