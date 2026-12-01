@@ -12,9 +12,12 @@ public partial class InicioPage : ContentPage
         BindingContext = _viewModel = viewModel;
     }
 
-    protected override void OnAppearing()
+    /// <summary>
+    /// Cada vez que la pantalla aparece, se actualizan los datos.
+    /// </summary>
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        _viewModel.Cargar();
+        await _viewModel.CargarAsync();
     }
 }//Fin de la clase InicioPage

@@ -33,6 +33,7 @@ public static class MauiProgram
         builder.Services.AddTransient<InicioPage>();
         builder.Services.AddTransient<InicioViewModel>();
         builder.Services.AddTransient<PendientePage>();
+        builder.Services.AddSingleton<IInventarioService, InventarioService>();
 
 #if DEBUG
         builder.Logging.AddDebug();

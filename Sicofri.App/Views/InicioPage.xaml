@@ -2,20 +2,139 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:dto="clr-namespace:Sicofri.Shared.Dtos.Inventario;assembly=Sicofri.Shared"
              x:Class="Sicofri.App.Views.InicioPage"
              x:DataType="vm:InicioViewModel"
              Title="Inicio">
 
-    <VerticalStackLayout Padding="24" Spacing="12">
-        <Label Text="{Binding Saludo}"
-               FontSize="24" FontAttributes="Bold"
-               TextColor="{StaticResource Tertiary}" />
-        <Label Text="{Binding Rol}" FontSize="16" />
+    <!-- Boton para actualizar (util en Windows, donde no se "desliza") -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+    </ContentPage.ToolbarItems>
 
-        <Border BackgroundColor="{StaticResource FondoTarjeta}"
-                StrokeThickness="0" StrokeShape="RoundRectangle 12"
-                Padding="16" Margin="0,12,0,0">
-            <Label Text="Use el menú (☰) para acceder a los módulos. Aquí se mostrará el resumen del inventario de las 6 ubicaciones." />
-        </Border>
-    </VerticalStackLayout>
+    <RefreshView IsRefreshing="{Binding EstaRefrescando}"
+                 Command="{Binding CargarCommand}"
+                 RefreshColor="{StaticResource Primary}">
+
+        <CollectionView ItemsSource="{Binding Ubicaciones}"
+                        SelectionMode="None"
+                        Margin="16,0">
+
+            <!-- ===== Encabezado: saludo y resumen general ===== -->
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="12" Padding="0,16,0,8">
+
+                    <Label Text="{Binding Saludo}"
+                           FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource Tertiary}" />
+                    <Label Text="{Binding Rol}" FontSize="15" />
+
+                    <!-- Tres indicadores -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,8,0,0">
+
+                        <Border Grid.Column="0" BackgroundColor="{StaticResource FondoTarjeta}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding TotalKg, StringFormat='{0:N2} kg'}"
+                                       FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                                <Label Text="en total" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource FondoTarjeta}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding TotalLotes}"
+                                       FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                                <Label Text="lotes" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="2" BackgroundColor="{StaticResource FondoTarjeta}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding TotalEnRiesgo}"
+                                       FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource Advertencia}" />
+                                <Label Text="en riesgo" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Notificaciones (solo Jefe y Secretaria) -->
+                    <Label IsVisible="{Binding MostrarNotificaciones}"
+                        Text="{Binding NotificacionesPendientes, StringFormat='Notificaciones pendientes: {0}'}"
+                        TextColor="{StaticResource Alerta}"
+                        FontAttributes="Bold">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding NotificacionesPendientes}" Value="0">
+                                <Setter Property="TextColor" Value="Gray" />
+                                <Setter Property="FontAttributes" Value="None" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <Label Text="Ubicaciones"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource Tertiary}"
+                           Margin="0,8,0,0" />
+
+                    <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                                       IsVisible="{Binding EstaOcupado}"
+                                       Color="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <!-- ===== Una tarjeta por ubicacion ===== -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="dto:ResumenUbicacionDto">
+                    <Border BackgroundColor="White"
+                            Stroke="{StaticResource FondoTarjeta}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14" Margin="0,0,0,10">
+                        <VerticalStackLayout Spacing="4">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Nombre}"
+                                       FontSize="17" FontAttributes="Bold"
+                                       TextColor="{StaticResource Tertiary}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Zona, Converter={StaticResource ProvinciaConverter}}"
+                                       FontSize="13" TextColor="Gray" />
+                            </Grid>
+
+                            <Label>
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding TotalKg, StringFormat='{0:N2} kg'}" FontAttributes="Bold" />
+                                        <Span Text="{Binding CantidadLotes, StringFormat='  ·  {0} lote(s)'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <!-- Solo aparece si hay lotes en riesgo -->
+                            <Label Text="{Binding LotesProximosACaducar, StringFormat='{0} lote(s) próximos a caducar'}"
+                                   TextColor="{StaticResource Advertencia}"
+                                   FontAttributes="Bold">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding LotesProximosACaducar}" Value="0">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!-- Si la lista está vacia -->
+            <CollectionView.EmptyView>
+                <Label Text="No hay información de inventario."
+                       HorizontalOptions="Center" Margin="0,20" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </RefreshView>
 </ContentPage>
