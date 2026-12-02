@@ -6,7 +6,8 @@ using Sicofri.Shared.Dtos.Productos;
 namespace Sicofri.API.Controllers;
 
 /// <summary>
-/// Registro, consulta y edicion de lotes. Disponible para todos los roles.
+/// Registro, consulta y edicion de lotes. Disponible para todos los roles,
+/// excepto eliminar, que es solo para Jefe y Secretaria.
 /// </summary>
 
 [ApiController]
@@ -61,7 +62,11 @@ public class ProductosController : ControllerBase
         return Ok(await _productoService.ActualizarAsync(id, datos));
     }//Fin del metodo Actualizar
 
+    /// <summary>
+    /// Elimina un lote. Solo Jefe y Secretaria.
+    /// </summary>
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Jefe,Secretaria")]
     public async Task<IActionResult> Eliminar(int id)
     {
         await _productoService.EliminarAsync(id);

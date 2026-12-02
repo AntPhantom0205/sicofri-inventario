@@ -27,6 +27,15 @@ public class Producto
     public DateOnly FechaProduccion { get; set; }
     public DateOnly FechaCaducidad { get; set; }
 
+    /// <summary>
+    /// Borrado logico: true cuando el lote se elimino pero tiene historial
+    /// (traslados, pedidos o notificaciones). La fila se conserva para no romper ese historial.
+    /// </summary>
+    public bool Eliminado { get; set; }
+
+    /// <summary>Cuando se elimino (UTC). Vacio si el lote esta vigente.</summary>
+    public DateTime? FechaHoraEliminado { get; set; }
+
     public int IdUbicacion { get; set; }
     public Ubicacion Ubicacion { get; set; } = null!;
 

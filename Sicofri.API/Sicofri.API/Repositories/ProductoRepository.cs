@@ -2,6 +2,7 @@
 using Sicofri.API.Data;
 using Sicofri.API.Entities;
 using Sicofri.API.Repositories.Interfaces;
+using Sicofri.Shared.Enums;
 
 namespace Sicofri.API.Repositories;
 
@@ -18,11 +19,11 @@ public class ProductoRepository : IProductoRepository
     {
         return await _db.Productos
             .Include(p => p.Ubicacion)
-            .FirstOrDefaultAsync(p => p.IdProducto == idProducto);
+            .FirstOrDefaultAsync(p => p.IdProducto == idProducto && !p.Eliminado);
     }//Fin del metodo ObtenerPorIdAsync
 
     /// <summary>
-    /// Busca lotes por nombre (sin importar las mayusculas) y/o ubicacion.
+    /// Busca lotes vigentes por nombre o proveedor (sin importar las mayusculas) y/o ubicacion.
     /// Por defecto no muestra los lotes agotados (0 kg).
     /// </summary>
     public async Task<List<Producto>> BuscarAsync(string? nombre, int? idUbicacion, bool incluirAgotados)
@@ -30,7 +31,7 @@ public class ProductoRepository : IProductoRepository
         var consulta = _db.Productos
             .AsNoTracking()
             .Include(p => p.Ubicacion)
-            .AsQueryable();
+            .Where(p => !p.Eliminado);
 
         if (!incluirAgotados)
             consulta = consulta.Where(p => p.Cantidad > 0);
@@ -41,7 +42,8 @@ public class ProductoRepository : IProductoRepository
         if (!string.IsNullOrWhiteSpace(nombre))
         {
             string patron = $"%{nombre.Trim()}%";
-            consulta = consulta.Where(p => EF.Functions.ILike(p.Nombre, patron));
+            consulta = consulta.Where(p => EF.Functions.ILike(p.Nombre, patron)
+                                        || EF.Functions.ILike(p.NombreProveedor, patron));
         }
 
         return await consulta
@@ -54,12 +56,12 @@ public class ProductoRepository : IProductoRepository
         return await _db.Productos
             .AsNoTracking()
             .Include(p => p.Ubicacion)
-            .Where(p => p.Cantidad > 0 && p.FechaCaducidad <= fechaLimite)
+             .Where(p => p.Cantidad > 0 && !p.Eliminado && p.FechaCaducidad <= fechaLimite)
             .OrderBy(p => p.FechaCaducidad)
             .ToListAsync();
     }//Fin del metodo ObtenerConCaducidadHastaAsync
 
-    public async Task<bool> TieneMovimientosOPedidosAsync(int idProducto)
+    public async Task<bool> TieneHistorialAsync(int idProducto)
     {
         bool tieneMovimientos = await _db.MovimientosTraslado
             .AnyAsync(m => m.IdProductoOrigen == idProducto || m.IdProductoDestino == idProducto);
@@ -67,8 +69,19 @@ public class ProductoRepository : IProductoRepository
         bool tienePedidos = await _db.LineasPedido
             .AnyAsync(l => l.IdProducto == idProducto);
 
-        return tieneMovimientos || tienePedidos;
-    }//Fin del metodo TieneMovimientosOPedidosAsync
+        bool tieneNotificaciones = await _db.Notificaciones
+            .AnyAsync(n => n.IdProducto == idProducto);
+
+        return tieneMovimientos || tienePedidos || tieneNotificaciones;
+    }//Fin del metodo TieneHistorialAsync
+
+    public async Task<bool> TienePedidosPendientesAsync(int idProducto)
+    {
+        return await _db.LineasPedido
+            .AnyAsync(l => l.IdProducto == idProducto
+                        && (l.Pedido.Estado == EstadoPedido.Armado
+                            || l.Pedido.Estado == EstadoPedido.EnViaje));
+    }//Fin del metodo TienePedidosPendientesAsync
 
     public async Task<Ubicacion?> ObtenerUbicacionAsync(int idUbicacion)
     {
@@ -80,7 +93,7 @@ public class ProductoRepository : IProductoRepository
     {
         return await _db.Ubicaciones
             .AsNoTracking()
-            .Include(u => u.Productos.Where(p => p.Cantidad > 0))
+                        .Include(u => u.Productos.Where(p => p.Cantidad > 0 && !p.Eliminado))
             .OrderBy(u => u.IdUbicacion)
             .ToListAsync();
     }//Fin del metodo ObtenerUbicacionesConExistenciasAsync

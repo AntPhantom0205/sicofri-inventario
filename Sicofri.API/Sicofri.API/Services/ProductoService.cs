@@ -14,7 +14,7 @@ namespace Sicofri.API.Services;
 
 public class ProductoService : IProductoService
 {
-    //Cantidad maxima de dias antes de la caducidad para que un lote se considere proximo a caducar.
+    // Limites de los datos de un lote.
     private const int LargoMaximoTexto = 60;
     private const int LargoMaximoCodigoLote = 40;
     private const int MesesVidaUtilMaximo = 24;
@@ -115,18 +115,33 @@ public class ProductoService : IProductoService
         return ConvertirADto(producto, hoy, dias);
     }//Fin del metodo ActualizarAsync
 
+    /// <summary>
+    /// Elimina un lote respetando el historial:
+    /// 1. Con pedidos armados o en viaje: no se permite (si se cancelan, los kilos vuelven a este lote).
+    /// 2. Con historial: borrado logico, la fila se conserva para la bitacora.
+    /// 3. Sin historial (por ejemplo, registrado por error): se borra de la base.
+    /// </summary>
     public async Task EliminarAsync(int idProducto)
     {
         var producto = await ObtenerOFallarAsync(idProducto);
 
-        if (await _productos.TieneMovimientosOPedidosAsync(idProducto))
+        if (await _productos.TienePedidosPendientesAsync(idProducto))
         {
             throw new ReglaNegocioException(
-                "No se puede eliminar un lote con traslados o pedidos registrados. Si ya no hay producto, ajuste su cantidad a 0.",
+                "No se puede eliminar: el lote tiene pedidos armados o en viaje. Si el pedido se cancela, los kilos deben volver a este lote.",
                 StatusCodes.Status409Conflict);
         }
 
-        _productos.Eliminar(producto);
+        if (await _productos.TieneHistorialAsync(idProducto))
+        {
+            producto.Eliminado = true;
+            producto.FechaHoraEliminado = DateTime.UtcNow;
+        }
+        else
+        {
+            _productos.Eliminar(producto);
+        }
+
         await _productos.GuardarCambiosAsync();
     }//Fin del metodo EliminarAsync
 
@@ -249,4 +264,4 @@ public class ProductoService : IProductoService
             ReglasCaducidad.EstaProximoACaducar(p, hoy, diasConfigurados));
     }//Fin del metodo ConvertirADto
 
-}//Fin de la clase ProductoService
+}//Fin de la clase ProductoService 

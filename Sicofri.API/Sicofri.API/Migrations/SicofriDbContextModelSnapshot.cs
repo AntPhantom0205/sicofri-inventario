@@ -314,9 +314,17 @@ namespace Sicofri.API.Migrations
                         .HasColumnType("character varying(40)")
                         .HasColumnName("codigo_lote");
 
+                    b.Property<bool>("Eliminado")
+                        .HasColumnType("boolean")
+                        .HasColumnName("eliminado");
+
                     b.Property<DateOnly>("FechaCaducidad")
                         .HasColumnType("date")
                         .HasColumnName("fecha_caducidad");
+
+                    b.Property<DateTime?>("FechaHoraEliminado")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_hora_eliminado");
 
                     b.Property<DateOnly>("FechaIngreso")
                         .HasColumnType("date")
