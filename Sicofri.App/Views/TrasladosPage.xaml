@@ -2,14 +2,118 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:dto="clr-namespace:Sicofri.Shared.Dtos.Traslados;assembly=Sicofri.Shared"
              x:Class="Sicofri.App.Views.TrasladosPage"
              x:DataType="vm:TrasladosViewModel"
              Title="Traslados">
 
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="+ Nuevo" Command="{Binding NuevoCommand}" />
+        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
     </ContentPage.ToolbarItems>
 
-    <Label Text="La bitácora de traslados se agrega en la siguiente parte."
-           HorizontalOptions="Center" VerticalOptions="Center" />
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+
+        <!-- ===== Filtros (fijos arriba) ===== -->
+        <VerticalStackLayout Spacing="6">
+
+            <SearchBar Placeholder="Buscar por producto"
+                       Text="{Binding Busqueda}"
+                       SearchCommand="{Binding CargarCommand}" />
+
+            <HorizontalStackLayout Spacing="4">
+                <CheckBox IsChecked="{Binding FiltrarPorFechas}" Color="{StaticResource Primary}" />
+                <Label Text="Filtrar por fechas" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Grid IsVisible="{Binding FiltrarPorFechas}"
+                  ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Desde" FontSize="13" TextColor="Gray" />
+                    <DatePicker Date="{Binding Desde}" MaximumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Hasta" FontSize="13" TextColor="Gray" />
+                    <DatePicker Date="{Binding Hasta}" MaximumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="{Binding Resumen}" FontSize="13" TextColor="Gray" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+
+        <!-- ===== Bitacora ===== -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding EstaRefrescando}"
+                     Command="{Binding CargarCommand}"
+                     RefreshColor="{StaticResource Primary}">
+
+            <CollectionView ItemsSource="{Binding Movimientos}"
+                            SelectionMode="None"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReachedCommand="{Binding CargarMasCommand}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dto:MovimientoDto">
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource FondoTarjeta}"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14" Margin="0,0,0,10">
+                            <VerticalStackLayout Spacing="3">
+
+                                <!-- Producto y kilos -->
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Producto}"
+                                           FontSize="16" FontAttributes="Bold"
+                                           TextColor="{StaticResource Tertiary}" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Cantidad, StringFormat='{0:N2} kg'}"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource Primary}" />
+                                </Grid>
+
+                                <!-- Origen → destino -->
+                                <Label>
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding UbicacionOrigen}" />
+                                            <Span Text="  →  " FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                                            <Span Text="{Binding UbicacionDestino}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Cuando y quien -->
+                                <Label FontSize="13" TextColor="Gray">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding FechaHora, StringFormat='{0:dd/MM/yyyy HH:mm}'}" />
+                                            <Span Text="{Binding UsuarioResponsable, StringFormat='  ·  {0}'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Al pie: indicador mientras llega la siguiente pagina -->
+                <CollectionView.Footer>
+                    <ActivityIndicator IsRunning="{Binding CargandoMas}"
+                                       IsVisible="{Binding CargandoMas}"
+                                       Color="{StaticResource Primary}"
+                                       Margin="0,8,0,16" />
+                </CollectionView.Footer>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay traslados registrados con estos filtros."
+                           HorizontalOptions="Center" Margin="0,20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
 </ContentPage>
