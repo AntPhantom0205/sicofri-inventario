@@ -113,4 +113,11 @@ public class ProductoRepository : IProductoRepository
         await _db.SaveChangesAsync();
     }//Fin del metodo GuardarCambiosAsync
 
+    public async Task<List<Notificacion>> ObtenerNotificacionesPendientesAsync(int idProducto)
+    {
+        return await _db.Notificaciones
+            .Where(n => n.IdProducto == idProducto && !n.Atendida)
+            .ToListAsync();
+    }//Fin del metodo ObtenerNotificacionesPendientesAsync
+
 }//Fin de la clase ProductoRepository

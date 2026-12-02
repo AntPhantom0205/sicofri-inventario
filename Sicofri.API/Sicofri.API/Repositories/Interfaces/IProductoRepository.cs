@@ -28,4 +28,9 @@ public interface IProductoRepository
     void Eliminar(Producto producto);
     Task GuardarCambiosAsync();
 
+    /// <summary>
+    /// Las notificaciones sin atender de un lote, para cerrarlas al eliminarlo.
+    /// </summary>
+    Task<List<Notificacion>> ObtenerNotificacionesPendientesAsync(int idProducto);
+
 }//Fin de la interfaz IProductoRepository

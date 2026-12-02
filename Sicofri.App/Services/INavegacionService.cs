@@ -10,4 +10,10 @@ public interface INavegacionService
     Task IrALoginAsync();
     Task MostrarMensajeAsync(string titulo, string mensaje);
     Task<bool> ConfirmarAsync(string titulo, string mensaje, string aceptar = "Sí", string cancelar = "No");
+
+    /// <summary>
+    /// Abre una ruta registrada, opcionalmente con parametros 
+    /// (por ejemplo, idUbicacion).
+    /// </summary>
+    Task IrAAsync(string ruta, IDictionary<string, object>? parametros = null);
 }//Fin de la interfaz INavegacionService

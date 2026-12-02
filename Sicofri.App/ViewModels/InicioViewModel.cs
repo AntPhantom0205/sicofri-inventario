@@ -34,7 +34,7 @@ public partial class InicioViewModel : ViewModelBase
     [ObservableProperty]
     public partial string Rol { get; set; }
 
-    // ---------- Resumen general ----------
+    //Resumen general
 
     /// <summary>
     /// Las 6 ubicaciones. ObservableCollection avisa a la pantalla
@@ -65,6 +65,26 @@ public partial class InicioViewModel : ViewModelBase
     ///</summary>
     [ObservableProperty]
     public partial bool EstaRefrescando { get; set; }
+
+    /// <summary>
+    /// La tarjeta que toco el usuario. Al cambiar, se abre la lista de lotes de esa ubicacion.
+    /// </summary>
+    [ObservableProperty]
+    public partial ResumenUbicacionDto? UbicacionElegida { get; set; }
+
+    partial void OnUbicacionElegidaChanged(ResumenUbicacionDto? value)
+    {
+        if (value is null)
+            return;
+
+        // Se quita la seleccion para que la misma tarjeta se pueda volver a tocar al regresar.
+        UbicacionElegida = null;
+
+        _ = Navegacion.IrAAsync("lotes", new Dictionary<string, object>
+        {
+            ["idUbicacion"] = value.IdUbicacion
+        });
+    }//Fin del metodo OnUbicacionElegidaChanged
 
     //Carga de datos
 

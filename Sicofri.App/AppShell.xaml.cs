@@ -1,4 +1,5 @@
 ﻿using Sicofri.App.Services;
+using Sicofri.App.Views;
 using Sicofri.Shared.Enums;
 
 namespace Sicofri.App;
@@ -60,6 +61,8 @@ public partial class AppShell : Shell
 
         await _sesion.CerrarAsync();
         ActualizarMenu();
+        // Rutas que se abren "encima" de otra pantalla, con flecha para volver.
+        Routing.RegisterRoute("lotes", typeof(ProductosPage));
         FlyoutIsPresented = false;
         await GoToAsync("//login");
     }

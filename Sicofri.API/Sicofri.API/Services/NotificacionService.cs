@@ -44,7 +44,8 @@ public class NotificacionService : INotificacionService
         _notificador = notificador;
         _logger = logger;
     }
-//Revision de caducidad: se ejecuta automaticamente cada 6 horas, y también puede ejecutarla el Jefe.
+    // Revision de caducidad: se ejecuta automaticamente todos los dias a las 6:00 a. m.
+    // (y al arrancar la API), y tambien puede ejecutarla el Jefe.
 
     public async Task<ResultadoRevisionDto> RevisarAsync()
     {
@@ -54,7 +55,7 @@ public class NotificacionService : INotificacionService
             DateOnly hoy = ReglasCaducidad.HoyEnCostaRica();
             int diasConfigurados = (await _configuracion.ObtenerAsync()).DiasAnticipacion;
 
-            // 1. Las pendientes cuyo lote ya se agotó se cierran solas (sin usuario).
+            // 1. Las pendientes cuyo lote se agoto o se eliminó se cierran solas (sin usuario).
             var agotadas = await _notificaciones.ObtenerPendientesDeLotesAgotadosAsync();
             DateTime ahora = DateTime.UtcNow;
             foreach (var notificacion in agotadas)
@@ -63,7 +64,7 @@ public class NotificacionService : INotificacionService
                 notificacion.FechaHoraAtendida = ahora;
             }
 
-            // 2. Lotes en riesgo que todavía no tienen notificación.
+            // 2. Lotes en riesgo que todavia no tienen notificación.
             int ventanaMaxima = Math.Max(diasConfigurados, ReglasCaducidad.DiasAvisoFresco);
             var candidatos = await _productos.ObtenerConCaducidadHastaAsync(hoy.AddDays(ventanaMaxima));
             var yaNotificados = await _notificaciones.ObtenerIdsProductosNotificadosAsync();
@@ -182,7 +183,9 @@ public class NotificacionService : INotificacionService
     private static NotificacionDto ConvertirADto(Notificacion n, DateOnly hoy)
     {
         string? atendidaPor = n.UsuarioAtiende?.Nombre
-            ?? (n.Atendida ? "Sistema (lote agotado)" : null);
+    ?? (n.Atendida
+        ? (n.Producto.Eliminado ? "Sistema (lote eliminado)" : "Sistema (lote agotado)")
+        : null);
 
         return new NotificacionDto(
             n.IdNotificacion,

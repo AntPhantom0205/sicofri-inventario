@@ -33,7 +33,7 @@ public class NotificacionRepository : INotificacionRepository
     public async Task<List<Notificacion>> ObtenerPendientesDeLotesAgotadosAsync()
     {
         return await _db.Notificaciones
-            .Where(n => !n.Atendida && n.Producto.Cantidad <= 0)
+            .Where(n => !n.Atendida && (n.Producto.Cantidad <= 0 || n.Producto.Eliminado))
             .ToListAsync();
     }
 

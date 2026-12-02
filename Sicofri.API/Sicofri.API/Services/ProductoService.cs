@@ -134,8 +134,17 @@ public class ProductoService : IProductoService
 
         if (await _productos.TieneHistorialAsync(idProducto))
         {
+            DateTime ahora = DateTime.UtcNow;
             producto.Eliminado = true;
-            producto.FechaHoraEliminado = DateTime.UtcNow;
+            producto.FechaHoraEliminado = ahora;
+
+            // Sus notificaciones pendientes se cierran solas (sin usuario), igual que con los lotes agotados.
+            var pendientes = await _productos.ObtenerNotificacionesPendientesAsync(idProducto);
+            foreach (var notificacion in pendientes)
+            {
+                notificacion.Atendida = true;
+                notificacion.FechaHoraAtendida = ahora;
+            }
         }
         else
         {

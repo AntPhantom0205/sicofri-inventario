@@ -77,7 +77,7 @@ public class PedidoRepository : IPedidoRepository
         return await _db.Productos
             .AsNoTracking()
             .Include(p => p.Ubicacion)
-            .Where(p => ids.Contains(p.IdProducto))
+            .Where(p => ids.Contains(p.IdProducto) && !p.Eliminado)
             .ToListAsync();
     }//Fin del metodo ObtenerLotesAsync
 
@@ -88,7 +88,7 @@ public class PedidoRepository : IPedidoRepository
     public async Task<bool> DescontarKilosAsync(int idProducto, decimal cantidad)
     {
         int filas = await _db.Productos
-            .Where(p => p.IdProducto == idProducto && p.Cantidad >= cantidad)
+            .Where(p => p.IdProducto == idProducto && !p.Eliminado && p.Cantidad >= cantidad)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.Cantidad, p => p.Cantidad - cantidad));
 
         return filas == 1;

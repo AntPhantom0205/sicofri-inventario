@@ -31,4 +31,10 @@ public class NavegacionService : INavegacionService
     {
         return Shell.Current.DisplayAlertAsync(titulo, mensaje, aceptar, cancelar);
     }
+    public Task IrAAsync(string ruta, IDictionary<string, object>? parametros = null)
+    {
+        return parametros is null
+            ? Shell.Current.GoToAsync(ruta)
+            : Shell.Current.GoToAsync(ruta, parametros);
+    }
 }//Fin de la clase NavegacionService

@@ -17,9 +17,10 @@
                  RefreshColor="{StaticResource Primary}">
 
         <CollectionView ItemsSource="{Binding Ubicaciones}"
-                        SelectionMode="None"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding UbicacionElegida}"
                         Margin="16,0">
-
+            
             <!-- ===== Encabezado: saludo y resumen general ===== -->
             <CollectionView.Header>
                 <VerticalStackLayout Spacing="12" Padding="0,16,0,8">

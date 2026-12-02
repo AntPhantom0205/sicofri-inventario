@@ -20,15 +20,15 @@ public class TrasladoRepository : ITrasladoRepository
         return await _db.Productos
             .AsNoTracking()
             .Include(p => p.Ubicacion)
-            .FirstOrDefaultAsync(p => p.IdProducto == idProducto);
-    }
+            .FirstOrDefaultAsync(p => p.IdProducto == idProducto && !p.Eliminado);
+    }//Fin del metodo ObtenerLoteAsync
 
     public async Task<Ubicacion?> ObtenerUbicacionAsync(int idUbicacion)
     {
         return await _db.Ubicaciones
             .AsNoTracking()
             .FirstOrDefaultAsync(u => u.IdUbicacion == idUbicacion);
-    }
+    }//Fin del metodo ObtenerUbicacionAsync
 
     public async Task<string?> ObtenerNombreUsuarioAsync(int idUsuario)
     {
@@ -36,7 +36,7 @@ public class TrasladoRepository : ITrasladoRepository
             .Where(u => u.IdUsuario == idUsuario && u.Activo)
             .Select(u => u.Nombre)
             .FirstOrDefaultAsync();
-    }
+    }// Fin del metodo ObtenerNombreUsuarioAsync
 
     /// <summary>
     /// Busca en el destino un lote identico al de origen (mismo producto, proveedor,
@@ -47,6 +47,7 @@ public class TrasladoRepository : ITrasladoRepository
         return await _db.Productos
             .AsNoTracking()
             .FirstOrDefaultAsync(p =>
+                !p.Eliminado &&
                 p.IdUbicacion == idUbicacionDestino &&
                 p.Nombre == origen.Nombre &&
                 p.NombreProveedor == origen.NombreProveedor &&
@@ -55,7 +56,7 @@ public class TrasladoRepository : ITrasladoRepository
                 p.FechaIngreso == origen.FechaIngreso &&
                 p.FechaProduccion == origen.FechaProduccion &&
                 p.FechaCaducidad == origen.FechaCaducidad);
-    }
+    }//Fin del metodo BuscarLoteGemeloAsync
 
     /// <summary>
     /// Resta los kilos en UNA sola instrucción, y solo si todavia alcanzan:
@@ -65,7 +66,7 @@ public class TrasladoRepository : ITrasladoRepository
     public async Task<bool> DescontarAsync(int idProducto, decimal cantidad)
     {
         int filasAfectadas = await _db.Productos
-            .Where(p => p.IdProducto == idProducto && p.Cantidad >= cantidad)
+            .Where(p => p.IdProducto == idProducto && !p.Eliminado && p.Cantidad >= cantidad)
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.Cantidad, p => p.Cantidad - cantidad));
 
         return filasAfectadas == 1;
