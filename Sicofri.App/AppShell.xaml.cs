@@ -17,8 +17,7 @@ public partial class AppShell : Shell
         // Rutas que se abren "encima" de otra pantalla, con flecha para volver.
         // Se registran UNA sola vez, al crear el Shell.
         Routing.RegisterRoute("lotes", typeof(ProductosPage));
-        Routing.RegisterRoute("lotes", typeof(ProductosPage));
-        // Routing.RegisterRoute("formulariolote", typeof(LoteFormularioPage));   ← se activa en la C2
+        Routing.RegisterRoute("formulariolote", typeof(LoteFormularioPage));
 
         Loaded += OnLoaded;
     }

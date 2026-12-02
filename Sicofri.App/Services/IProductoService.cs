@@ -12,4 +12,16 @@ public interface IProductoService
     /// ubicacion.
     /// </summary>
     Task<List<ProductoDto>> BuscarAsync(string? texto, int? idUbicacion);
+    /// <summary>Un lote por su id (404 si no existe o fue eliminado).</summary>
+    Task<ProductoDto> ObtenerAsync(int idProducto);
+
+    Task<ProductoDto> CrearAsync(CrearProductoRequest datos);
+
+    Task<ProductoDto> ActualizarAsync(int idProducto, ActualizarProductoRequest datos);
+
+    /// <summary>
+    /// Solo Jefe y Secretaria. La API decide si es borrado real, 
+    /// logico o si no se permite.
+    /// </summary>
+    Task EliminarAsync(int idProducto);
 }//Fin de la Interfaz IProductoService

@@ -3,24 +3,25 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sicofri.App.Models;
 using Sicofri.App.Services;
+using Sicofri.Shared.Dtos.Productos;
 
 namespace Sicofri.App.ViewModels;
 
 /// <summary>
-/// Lista de lotes agrupados, con búsqueda y filtro por ubicación.
-/// Se abre desde el menú (todas las ubicaciones) o desde el dashboard (una ubicación).
+/// Lista de lotes agrupados, con búsqueda y filtro por ubicacion.
+/// Se abre desde el menu (todas las ubicaciones) o desde el dashboard (una ubicacion).
 /// </summary>
 public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
 {
     private readonly IProductoService _productos;
     private readonly IInventarioService _inventario;
 
-    /// <summary>La ubicación que llega desde el dashboard. Null si se abrió desde el menú.</summary>
+    /// <summary>La ubicacion que llega desde el dashboard. Null si se abrio desde el menu.</summary>
     private int? _idUbicacionInicial;
 
     /// <summary>
     /// Evita que los cambios de Busqueda y UbicacionSeleccionada disparen cargas
-    /// mientras la pantalla todavía se está preparando.
+    /// mientras la pantalla todavia se está preparando.
     /// </summary>
     private bool _listo;
 
@@ -55,10 +56,10 @@ public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
     [ObservableProperty]
     public partial bool EstaRefrescando { get; set; }
 
-    // ---------- Parámetros de navegación ----------
+    //Parametros de navegacion
 
     /// <summary>
-    /// Shell llama este método ANTES de mostrar la pantalla, con los parámetros de la navegación.
+    /// Shell llama este metodo ANTES de mostrar la pantalla, con los parametros de la navegación.
     /// </summary>
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
@@ -66,7 +67,7 @@ public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
             _idUbicacionInicial = idUbicacion;
     }
 
-    // ---------- Carga ----------
+    //Carga
 
     /// <summary>Lo llama la pantalla cada vez que aparece.</summary>
     public async Task AlAparecerAsync()
@@ -112,7 +113,7 @@ public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
         {
             var lotes = await _productos.BuscarAsync(Busqueda, UbicacionSeleccionada?.IdUbicacion);
 
-            // Se juntan las partes de un mismo lote (mismos datos, distinta ubicación).
+            // Se juntan las partes de un mismo lote (mismos datos, distinta ubicacion).
             var grupos = lotes
                 .GroupBy(p => new
                 {
@@ -139,19 +140,42 @@ public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
         EstaRefrescando = false;
     }
 
-    // ---------- Reacciones a cambios ----------
+    //Reacciones a cambios
 
-    /// <summary>Al cambiar el filtro de ubicación, se vuelve a buscar.</summary>
+    /// <summary>Al cambiar el filtro de ubicacion, se vuelve a buscar.</summary>
     partial void OnUbicacionSeleccionadaChanged(OpcionUbicacion? value)
     {
         if (_listo && value is not null)
             CargarCommand.Execute(null);
     }
 
-    /// <summary>Al borrar la búsqueda (con la X), se vuelve a mostrar todo.</summary>
+    /// <summary>Al borrar la busqueda (con la X), se vuelve a mostrar todo.</summary>
     partial void OnBusquedaChanged(string value)
     {
         if (_listo && string.IsNullOrEmpty(value))
             CargarCommand.Execute(null);
+    }
+
+    //Abrir Formulario
+    /// <summary>Registrar un lote. Si la lista esta filtrada, esa ubicacion llega preseleccionada.</summary>
+    [RelayCommand]
+    private Task NuevoAsync()
+    {
+        var parametros = new Dictionary<string, object>();
+
+        if (UbicacionSeleccionada?.IdUbicacion is int idUbicacion)
+            parametros["idUbicacion"] = idUbicacion;
+
+        return Navegacion.IrAAsync("formulariolote", parametros);
+    }
+
+    /// <summary>Editar una parte del lote (la fila de una ubicación).</summary>
+    [RelayCommand]
+    private Task EditarAsync(ProductoDto parte)
+    {
+        return Navegacion.IrAAsync("formulariolote", new Dictionary<string, object>
+        {
+            ["idProducto"] = parte.IdProducto
+        });
     }
 }//Fin de la clase 

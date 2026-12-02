@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.LoteFormularioPage"
+             x:DataType="vm:LoteFormularioViewModel"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="600">
+
+            <!-- ===== Datos generales ===== -->
+            <Label Text="Nombre del producto" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding Nombre}" Placeholder="Ej.: Filete de tilapia" MaxLength="60" />
+
+            <Label Text="Proveedor" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding NombreProveedor}" Placeholder="Ej.: Mariscos del Pacífico" MaxLength="60" />
+
+            <Label Text="Tipo de lote" FontSize="13" TextColor="Gray" />
+            <Picker ItemsSource="{Binding TiposLote}" SelectedItem="{Binding TipoSeleccionado}" />
+
+            <Label Text="Cantidad (kg)" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding Cantidad}" Keyboard="Numeric" Placeholder="Ej.: 12.5" />
+
+            <!-- Ubicación: se elige al registrar; al editar solo se muestra -->
+            <Label Text="Ubicación" FontSize="13" TextColor="Gray" />
+            <Picker IsVisible="{Binding EsNuevo}"
+                    ItemsSource="{Binding Ubicaciones}"
+                    SelectedItem="{Binding UbicacionSeleccionada}" />
+            <VerticalStackLayout IsVisible="{Binding EsEdicion}">
+                <Label Text="{Binding NombreUbicacionActual}" FontAttributes="Bold" />
+                <Label Text="Para moverlo a otra ubicación use Traslados."
+                       FontSize="12" TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <Label Text="Fecha de ingreso" FontSize="13" TextColor="Gray" />
+            <DatePicker Date="{Binding FechaIngreso}" MaximumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+
+            <Label Text="Fecha de producción" FontSize="13" TextColor="Gray" />
+            <DatePicker Date="{Binding FechaProduccion}" MaximumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+
+            <!-- ===== Solo empacado: datos de la etiqueta ===== -->
+            <VerticalStackLayout IsVisible="{Binding EsEmpacado}" Spacing="6">
+                <Label Text="Código de lote (etiqueta)" FontSize="13" TextColor="Gray" />
+                <Entry Text="{Binding CodigoLote}" Placeholder="Ej.: L-2026-1001" MaxLength="40" />
+
+                <Label Text="Fecha de caducidad (etiqueta)" FontSize="13" TextColor="Gray" />
+                <DatePicker Date="{Binding FechaCaducidad}" Format="dd/MM/yyyy" />
+            </VerticalStackLayout>
+
+            <!-- ===== Solo congelado propio: vida útil ===== -->
+            <VerticalStackLayout IsVisible="{Binding EsCongeladoPropio}" Spacing="6">
+                <Label Text="Vida útil (meses)" FontSize="13" TextColor="Gray" />
+                <Picker ItemsSource="{Binding MesesDisponibles}" SelectedItem="{Binding MesesVidaUtil}" />
+            </VerticalStackLayout>
+
+            <!-- Fresco y congelado propio: fecha calculada (solo lectura) -->
+            <Label IsVisible="{Binding MuestraCaducidadCalculada}"
+                   Text="{Binding CaducidadCalculada}"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   Margin="0,6,0,0" />
+
+            <!-- ===== Errores y acciones ===== -->
+            <Label IsVisible="{Binding TieneError}"
+                   Text="{Binding MensajeError}"
+                   TextColor="{StaticResource Alerta}"
+                   Margin="0,8,0,0" />
+
+            <Button Text="Guardar"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    Margin="0,12,0,0" />
+
+            <Button Text="Eliminar lote"
+                    IsVisible="{Binding PuedeEliminar}"
+                    Command="{Binding EliminarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="{StaticResource Alerta}"
+                    TextColor="White" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

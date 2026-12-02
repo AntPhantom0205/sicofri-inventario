@@ -37,6 +37,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IInventarioService, InventarioService>();
         builder.Services.AddTransient<ProductosPage>();
         builder.Services.AddTransient<ProductosViewModel>();
+        builder.Services.AddTransient<LoteFormularioPage>();
+        builder.Services.AddTransient<LoteFormularioViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

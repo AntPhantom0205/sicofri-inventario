@@ -26,5 +26,26 @@ public class ProductoService : IProductoService
             ruta += "?" + string.Join("&", parametros);
 
         return _api.GetAsync<List<ProductoDto>>(ruta);
-    }
+    }//Fin del metodo BuscarAsync
+
+    public Task<ProductoDto> ObtenerAsync(int idProducto)
+    {
+        return _api.GetAsync<ProductoDto>($"api/productos/{idProducto}");
+    }//Fin del metodo ObtenerAsync
+
+    public Task<ProductoDto> CrearAsync(CrearProductoRequest datos)
+    {
+        return _api.PostAsync<CrearProductoRequest, ProductoDto>("api/productos", datos);
+    }//Fin del metodo CrearAsync
+
+    public Task<ProductoDto> ActualizarAsync(int idProducto, ActualizarProductoRequest datos)
+    {
+        return _api.PutAsync<ActualizarProductoRequest, ProductoDto>($"api/productos/{idProducto}", datos);
+    }//Fin del metodo ActualizarAsync
+
+    public Task EliminarAsync(int idProducto)
+    {
+        return _api.DeleteAsync($"api/productos/{idProducto}");
+    }//Fin del metodo EliminarAsync
+
 }//Fin de la clase ProductoService
