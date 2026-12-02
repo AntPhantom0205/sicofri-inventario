@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.TrasladosPage"
+             x:DataType="vm:TrasladosViewModel"
+             Title="Traslados">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Nuevo" Command="{Binding NuevoCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Label Text="La bitácora de traslados se agrega en la siguiente parte."
+           HorizontalOptions="Center" VerticalOptions="Center" />
+</ContentPage>

@@ -18,6 +18,7 @@ public partial class AppShell : Shell
         // Se registran UNA sola vez, al crear el Shell.
         Routing.RegisterRoute("lotes", typeof(ProductosPage));
         Routing.RegisterRoute("formulariolote", typeof(LoteFormularioPage));
+        Routing.RegisterRoute("formulariotraslado", typeof(TrasladoFormularioPage));
 
         Loaded += OnLoaded;
     }

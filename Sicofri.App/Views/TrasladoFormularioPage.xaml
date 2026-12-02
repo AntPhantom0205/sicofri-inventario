@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.TrasladoFormularioPage"
+             x:DataType="vm:TrasladoFormularioViewModel"
+             Title="Nuevo traslado">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="600">
+
+            <!-- ===== Origen elegido por el usuario ===== -->
+            <VerticalStackLayout IsVisible="{Binding OrigenElegible}" Spacing="6">
+                <Label Text="Ubicación de origen" FontSize="13" TextColor="Gray" />
+                <Picker ItemsSource="{Binding Origenes}" SelectedItem="{Binding UbicacionOrigen}" />
+
+                <Label Text="Lote" FontSize="13" TextColor="Gray" />
+                <Picker ItemsSource="{Binding Lotes}" SelectedItem="{Binding LoteSeleccionado}" />
+
+                <Label IsVisible="{Binding SinLotes}"
+                       Text="Esta ubicación no tiene lotes con existencia."
+                       FontSize="13" TextColor="{StaticResource Advertencia}" />
+            </VerticalStackLayout>
+
+            <!-- ===== Origen fijo (viene de Editar lote) ===== -->
+            <VerticalStackLayout IsVisible="{Binding OrigenFijo}" Spacing="2">
+                <Label Text="Origen" FontSize="13" TextColor="Gray" />
+                <Label Text="{Binding TextoOrigenFijo}" FontAttributes="Bold" />
+            </VerticalStackLayout>
+
+            <Label Text="{Binding TextoDisponible}"
+                   FontSize="13"
+                   TextColor="{StaticResource Primary}" />
+
+            <!-- ===== Destino y cantidad ===== -->
+            <Label Text="Ubicación de destino" FontSize="13" TextColor="Gray" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding Destinos}" SelectedItem="{Binding UbicacionDestino}" />
+
+            <Label Text="Cantidad a trasladar (kg)" FontSize="13" TextColor="Gray" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry Text="{Binding Cantidad}" Keyboard="Numeric" Placeholder="Ej.: 5" />
+                <Button Grid.Column="1"
+                        Text="Todo"
+                        Command="{Binding UsarTodoCommand}"
+                        BackgroundColor="{StaticResource FondoTarjeta}"
+                        TextColor="{StaticResource Primary}" />
+            </Grid>
+
+            <!-- Vista previa -->
+            <Label Text="{Binding VistaPrevia}"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Tertiary}"
+                   Margin="0,8,0,0" />
+
+            <!-- ===== Errores y accion ===== -->
+            <Label IsVisible="{Binding TieneError}"
+                   Text="{Binding MensajeError}"
+                   TextColor="{StaticResource Alerta}"
+                   Margin="0,8,0,0" />
+
+            <Button Text="Trasladar"
+                    Command="{Binding TrasladarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    Margin="0,12,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

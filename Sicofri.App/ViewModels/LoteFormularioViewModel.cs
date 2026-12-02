@@ -6,6 +6,7 @@ using Sicofri.App.Models;
 using Sicofri.App.Services;
 using Sicofri.Shared.Dtos.Productos;
 using Sicofri.Shared.Enums;
+using Sicofri.App.Helpers;
 
 namespace Sicofri.App.ViewModels;
 
@@ -58,7 +59,7 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
 
         // Va de ultimo porque dispara la vista previa, que usa las fechas de arriba.
         TipoSeleccionado = TiposLote[0];
-    }
+    }//Fin del metodo LoteFormularioViewModel
 
     //Listas para los selectores
 
@@ -203,7 +204,6 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
     {
         var lote = await _productos.ObtenerAsync(idProducto);
         _loteOriginal = lote;
-
         EsEdicion = true;
         Titulo = "Editar lote";
         PuedeEliminar = _sesion.TieneRol(Rol.Jefe) || _sesion.TieneRol(Rol.Secretaria);
@@ -211,7 +211,7 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
         Nombre = lote.Nombre;
         NombreProveedor = lote.NombreProveedor;
         CodigoLote = lote.CodigoLote ?? string.Empty;
-        Cantidad = lote.Cantidad.ToString("0.##", CultureInfo.InvariantCulture);
+        Cantidad = Kilos.ATexto(lote.Cantidad);
         NombreUbicacionActual = lote.NombreUbicacion;
 
         FechaIngreso = lote.FechaIngreso.ToDateTime(TimeOnly.MinValue);
@@ -338,7 +338,7 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
 
         // Acepta coma o punto como separador decimal.
         string texto = (Cantidad ?? string.Empty).Trim().Replace(',', '.');
-        if (!decimal.TryParse(texto, NumberStyles.Number, CultureInfo.InvariantCulture, out cantidad))
+        if (!Kilos.IntentarLeer(Cantidad, out cantidad))
             errores.Add("Digite una cantidad válida en kilogramos (por ejemplo, 12.5).");
         else if (EsNuevo && cantidad <= 0)
             errores.Add("La cantidad debe ser mayor a 0 kg.");
@@ -356,6 +356,23 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
 
         return errores;
     }//Fin del metodo Validar
+
+    //Trasladar
+
+    /// <summary>
+    /// Abre el formulario de traslado con este lote como origen fijo.
+    /// </summary>
+    [RelayCommand]
+    private Task TrasladarAsync()
+    {
+        if (_loteOriginal is null)
+            return Task.CompletedTask;
+
+        return Navegacion.IrAAsync("formulariotraslado", new Dictionary<string, object>
+        {
+            ["idProducto"] = _loteOriginal.IdProducto
+        });
+    }//Fin del metodo TrasladarAsync
 
     //Eliminar
 
