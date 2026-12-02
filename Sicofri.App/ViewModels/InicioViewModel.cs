@@ -74,17 +74,22 @@ public partial class InicioViewModel : ViewModelBase
 
     partial void OnUbicacionElegidaChanged(ResumenUbicacionDto? value)
     {
-        if (value is null)
-            return;
+        if (value is not null)
+            AbrirUbicacionCommand.Execute(value);
+    }
 
-        // Se quita la seleccion para que la misma tarjeta se pueda volver a tocar al regresar.
-        UbicacionElegida = null;
-
-        _ = Navegacion.IrAAsync("lotes", new Dictionary<string, object>
+    /// <summary>Abre la lista de lotes filtrada en la ubicación tocada.</summary>
+    [RelayCommand]
+    private async Task AbrirUbicacionAsync(ResumenUbicacionDto ubicacion)
+    {
+        await EjecutarAsync(() => Navegacion.IrAAsync("lotes", new Dictionary<string, object>
         {
-            ["idUbicacion"] = value.IdUbicacion
-        });
-    }//Fin del metodo OnUbicacionElegidaChanged
+            ["idUbicacion"] = ubicacion.IdUbicacion
+        }));
+
+        // Se quita la selección DESPUÉS de navegar, para poder tocar la misma tarjeta al volver.
+        UbicacionElegida = null;
+    }//Fin del metodo AbrirUbicacionAsync
 
     //Carga de datos
 

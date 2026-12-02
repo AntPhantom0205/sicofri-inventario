@@ -56,6 +56,9 @@ public abstract partial class ViewModelBase : ObservableObject
         }
         catch (Exception ex)
         {
+            // Detalle técnico para el desarrollador: aparece en la ventana Salida de Visual Studio.
+            System.Diagnostics.Debug.WriteLine($"[Sicofri] Error inesperado: {ex}");
+
             // Error de la propia app (no de la API): se registra para depurar.
             Debug.WriteLine(ex);
             await MostrarErrorAsync("Ocurrió un error inesperado en la aplicación.", alError);

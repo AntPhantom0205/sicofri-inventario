@@ -13,6 +13,13 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         _sesion = sesion;
+
+        // Rutas que se abren "encima" de otra pantalla, con flecha para volver.
+        // Se registran UNA sola vez, al crear el Shell.
+        Routing.RegisterRoute("lotes", typeof(ProductosPage));
+        Routing.RegisterRoute("lotes", typeof(ProductosPage));
+        // Routing.RegisterRoute("formulariolote", typeof(LoteFormularioPage));   ← se activa en la C2
+
         Loaded += OnLoaded;
     }
 
@@ -61,9 +68,7 @@ public partial class AppShell : Shell
 
         await _sesion.CerrarAsync();
         ActualizarMenu();
-        // Rutas que se abren "encima" de otra pantalla, con flecha para volver.
-        Routing.RegisterRoute("lotes", typeof(ProductosPage));
         FlyoutIsPresented = false;
         await GoToAsync("//login");
     }
-}//Fin de la clae AppShell
+}//Fin de la clase AppShell
