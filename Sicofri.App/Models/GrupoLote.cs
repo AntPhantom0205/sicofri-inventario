@@ -65,4 +65,29 @@ public class GrupoLote
         1 => "Vence mañana",
         _ => $"Vence en {DiasParaCaducar} día(s)"
     };
+
+    /// <summary>
+    /// Junta las filas que son partes del mismo lote (mismos datos, distinta ubicacion).
+    /// Es la misma regla que usa la API en BuscarLoteGemeloAsync.
+    /// La usan la lista de productos y el dashboard, para que cuenten igual.
+    /// </summary>
+    public static List<GrupoLote> Agrupar(IEnumerable<ProductoDto> lotes)
+    {
+        return lotes
+            .GroupBy(p => new
+            {
+                p.Nombre,
+                p.NombreProveedor,
+                p.TipoLote,
+                p.CodigoLote,
+                p.FechaIngreso,
+                p.FechaProduccion,
+                p.FechaCaducidad
+            })
+            .Select(g => new GrupoLote(g.OrderBy(p => p.IdUbicacion).ToList()))
+            .OrderBy(g => g.FechaCaducidad)
+            .ThenBy(g => g.Nombre)
+            .ToList();
+    }//Fin del metodo Agrupar
+
 }//Fin de la clase GrupoLote

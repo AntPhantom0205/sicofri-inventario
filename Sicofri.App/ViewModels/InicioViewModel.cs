@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Sicofri.App.Services;
 using Sicofri.Shared.Dtos.Inventario;
 using Sicofri.Shared.Enums;
+using Sicofri.App.Models;
 
 namespace Sicofri.App.ViewModels;
 
@@ -15,16 +16,19 @@ public partial class InicioViewModel : ViewModelBase
 {
     private readonly ISesionService _sesion;
     private readonly IInventarioService _inventario;
+    private readonly IProductoService _productos;
 
-    public InicioViewModel(ISesionService sesion, IInventarioService inventario, INavegacionService navegacion)
+    public InicioViewModel(ISesionService sesion, IInventarioService inventario,
+        IProductoService productos, INavegacionService navegacion)
         : base(navegacion)
     {
         _sesion = sesion;
         _inventario = inventario;
+        _productos = productos;
 
         Saludo = string.Empty;
         Rol = string.Empty;
-    }
+    }//Fin del metodo constructor
 
     //Encabezado
 
@@ -103,15 +107,23 @@ public partial class InicioViewModel : ViewModelBase
 
         await EjecutarAsync(async () =>
         {
-            var resumen = await _inventario.ObtenerResumenAsync();
+            // Las dos consultas se lanzan a la vez y se espera a que terminen ambas.
+            var tareaResumen = _inventario.ObtenerResumenAsync();
+            var tareaLotes = _productos.BuscarAsync(null, null);
+            await Task.WhenAll(tareaResumen, tareaLotes);
 
+            var resumen = await tareaResumen;
+            var grupos = GrupoLote.Agrupar(await tareaLotes);
+
+            // Tarjetas por ubicación: vienen tal cual de la API.
             Ubicaciones.Clear();
             foreach (var ubicacion in resumen)
                 Ubicaciones.Add(ubicacion);
 
-            TotalKg = resumen.Sum(u => u.TotalKg);
-            TotalLotes = resumen.Sum(u => u.CantidadLotes);
-            TotalEnRiesgo = resumen.Sum(u => u.LotesProximosACaducar);
+            // Indicadores generales: por lote agrupado, igual que la lista de productos.
+            TotalKg = grupos.Sum(g => g.TotalKg);
+            TotalLotes = grupos.Count;
+            TotalEnRiesgo = grupos.Count(g => g.ProximoACaducar);
 
             if (MostrarNotificaciones)
                 NotificacionesPendientes = await _inventario.ContarNotificacionesPendientesAsync();

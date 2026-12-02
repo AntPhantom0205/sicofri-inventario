@@ -114,21 +114,7 @@ public partial class ProductosViewModel : ViewModelBase, IQueryAttributable
             var lotes = await _productos.BuscarAsync(Busqueda, UbicacionSeleccionada?.IdUbicacion);
 
             // Se juntan las partes de un mismo lote (mismos datos, distinta ubicacion).
-            var grupos = lotes
-                .GroupBy(p => new
-                {
-                    p.Nombre,
-                    p.NombreProveedor,
-                    p.TipoLote,
-                    p.CodigoLote,
-                    p.FechaIngreso,
-                    p.FechaProduccion,
-                    p.FechaCaducidad
-                })
-                .Select(g => new GrupoLote(g.OrderBy(p => p.IdUbicacion).ToList()))
-                .OrderBy(g => g.FechaCaducidad)
-                .ThenBy(g => g.Nombre)
-                .ToList();
+            var grupos = GrupoLote.Agrupar(lotes);
 
             Grupos.Clear();
             foreach (var grupo in grupos)
