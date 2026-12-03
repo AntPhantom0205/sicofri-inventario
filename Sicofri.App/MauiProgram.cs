@@ -63,6 +63,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PedidosViewModel>();
         builder.Services.AddTransient<DetallePedidoPage>();
         builder.Services.AddTransient<DetallePedidoViewModel>();
+        builder.Services.AddTransient<PedidoFormularioPage>();
+        builder.Services.AddTransient<PedidoFormularioViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

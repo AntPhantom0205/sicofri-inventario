@@ -149,4 +149,11 @@ public partial class PedidosViewModel : ViewModelBase
 
         PedidoElegido = null;
     }//Fin del metodo AbrirPedidoAsync
+
+    [RelayCommand]
+    private Task NuevoAsync()
+    {
+        return Navegacion.IrAAsync("formulariopedido");
+    }//Fin del metodo NuevoAsync
+
 }//Fin de la clase  PedidosViewModel

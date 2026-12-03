@@ -8,10 +8,10 @@ namespace Sicofri.App.Services;
 public interface IProductoService
 {
     /// <summary>
-    /// Lotes vigentes con existencia. Busca por nombre o proveedor y/o filtra por
-    /// ubicacion.
+    /// Lotes vigentes. Busca por nombre o proveedor y/o filtra por ubicacion.
+    /// Con incluirAgotados = true tambien trae los que están en 0 kg.
     /// </summary>
-    Task<List<ProductoDto>> BuscarAsync(string? texto, int? idUbicacion);
+    Task<List<ProductoDto>> BuscarAsync(string? texto, int? idUbicacion, bool incluirAgotados = false);
     /// <summary>Un lote por su id (404 si no existe o fue eliminado).</summary>
     Task<ProductoDto> ObtenerAsync(int idProducto);
 
@@ -24,4 +24,5 @@ public interface IProductoService
     /// logico o si no se permite.
     /// </summary>
     Task EliminarAsync(int idProducto);
+
 }//Fin de la Interfaz IProductoService

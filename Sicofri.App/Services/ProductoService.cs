@@ -11,7 +11,7 @@ public class ProductoService : IProductoService
         _api = api;
     }
 
-    public Task<List<ProductoDto>> BuscarAsync(string? texto, int? idUbicacion)
+    public Task<List<ProductoDto>> BuscarAsync(string? texto, int? idUbicacion, bool incluirAgotados = false)
     {
         var parametros = new List<string>();
 
@@ -20,6 +20,9 @@ public class ProductoService : IProductoService
 
         if (idUbicacion.HasValue)
             parametros.Add($"idUbicacion={idUbicacion.Value}");
+
+        if (incluirAgotados)
+            parametros.Add("incluirAgotados=true");
 
         string ruta = "api/productos";
         if (parametros.Count > 0)

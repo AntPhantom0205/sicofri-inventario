@@ -22,6 +22,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("formulariousuario", typeof(UsuarioFormularioPage));
         Routing.RegisterRoute("formulariocliente", typeof(ClienteFormularioPage));
         Routing.RegisterRoute("detallepedido", typeof(DetallePedidoPage));
+        Routing.RegisterRoute("formulariopedido", typeof(PedidoFormularioPage));
 
         Loaded += OnLoaded;
     }

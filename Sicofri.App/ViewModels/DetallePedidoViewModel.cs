@@ -129,4 +129,20 @@ public partial class DetallePedidoViewModel : ViewModelBase, IQueryAttributable
                 "Los kilos volvieron a sus lotes de origen.");
         });
     }//Fin del metodo CancelarPedidoAsync
+
+    /// <summary>
+    /// Abre el formulario en modo modificar. Misma regla que cancelar.
+    /// </summary>
+    [RelayCommand]
+    private Task ModificarAsync()
+    {
+        if (Pedido is null)
+            return Task.CompletedTask;
+
+        return Navegacion.IrAAsync("formulariopedido", new Dictionary<string, object>
+        {
+            ["idPedido"] = Pedido.IdPedido
+        });
+    }//Fin del metodo ModificarAsync
+
 }//Fin de la clase DetallePedidoViewModel

@@ -42,4 +42,15 @@ public class PedidoService : IPedidoService
         // PUT sin cuerpo: el metodo de ApiClient que solo recibe la ruta.
         return _api.PutAsync<PedidoDto>($"api/pedidos/{idPedido}/cancelar");
     }//Fin del metodo CancelarAsync
+
+    public Task<PedidoDto> CrearAsync(CrearPedidoRequest datos)
+    {
+        return _api.PostAsync<CrearPedidoRequest, PedidoDto>("api/pedidos", datos);
+    }//Fin del metodo CrearAsync
+
+    public Task<PedidoDto> ActualizarAsync(int idPedido, ActualizarPedidoRequest datos)
+    {
+        return _api.PutAsync<ActualizarPedidoRequest, PedidoDto>($"api/pedidos/{idPedido}", datos);
+    }//Fin del metodo ActualizarAsync
+
 }//Fin de la clase PedidoService

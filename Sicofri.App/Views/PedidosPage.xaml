@@ -8,6 +8,7 @@
              Title="Pedidos">
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Armar pedido" Command="{Binding NuevoCommand}" />
         <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
     </ContentPage.ToolbarItems>
 

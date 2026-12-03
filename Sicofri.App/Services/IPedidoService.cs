@@ -15,4 +15,11 @@ public interface IPedidoService
 
     /// <summary>Solo Jefe y Secretaria, y solo si está Armado. Devuelve los kilos a sus lotes.</summary>
     Task<PedidoDto> CancelarAsync(int idPedido);
+
+    /// <summary>Arma un pedido y descuenta los kilos. Todos los roles.</summary>
+    Task<PedidoDto> CrearAsync(CrearPedidoRequest datos);
+
+    /// <summary>Reemplaza las líneas de un pedido Armado. Jefe y Secretaria.</summary>
+    Task<PedidoDto> ActualizarAsync(int idPedido, ActualizarPedidoRequest datos);
+
 }//Fin de la interfaz IPedidoService
