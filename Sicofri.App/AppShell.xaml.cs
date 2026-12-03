@@ -56,6 +56,7 @@ public partial class AppShell : Shell
         ItemNotificaciones.IsVisible = esJefe || esSecretaria;
         ItemMisEntregas.IsVisible = esEmpleado;
         ItemUsuarios.IsVisible = esJefe;
+        ItemConfiguracion.IsVisible = esJefe;
 
         LblNombre.Text = usuario?.Nombre ?? string.Empty;
         LblRol.Text = usuario?.Rol.ToString() ?? string.Empty;

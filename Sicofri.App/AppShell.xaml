@@ -62,7 +62,7 @@
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion">
-        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:ConfiguracionPage}" />
     </FlyoutItem>
 
     <!-- Acción (no es una pantalla) -->
