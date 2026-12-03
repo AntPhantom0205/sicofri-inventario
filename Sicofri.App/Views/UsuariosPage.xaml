@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:dto="clr-namespace:Sicofri.Shared.Dtos.Usuarios;assembly=Sicofri.Shared"
+             xmlns:enums="clr-namespace:Sicofri.Shared.Enums;assembly=Sicofri.Shared"
+             x:Class="Sicofri.App.Views.UsuariosPage"
+             x:DataType="vm:UsuariosViewModel"
+             Title="Usuarios">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Nuevo" Command="{Binding NuevoCommand}" />
+        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+
+        <VerticalStackLayout Spacing="6">
+            <Label Text="{Binding Resumen}" FontSize="13" TextColor="Gray" />
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding EstaRefrescando}"
+                     Command="{Binding CargarCommand}"
+                     RefreshColor="{StaticResource Primary}">
+
+            <CollectionView ItemsSource="{Binding Usuarios}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding UsuarioElegido}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dto:UsuarioDto">
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource FondoTarjeta}"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Nombre}"
+                                           FontSize="16" FontAttributes="Bold"
+                                           TextColor="{StaticResource Tertiary}" />
+                                    <Label Text="{Binding NombreUsuario, StringFormat='usuario: {0}'}"
+                                           FontSize="13" TextColor="Gray" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding Rol}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center" />
+
+                                <!-- La flecha indica que se puede editar; el Jefe no la tiene -->
+                                <Label Grid.Column="2"
+                                       Text="›"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding Rol}"
+                                                     Value="{x:Static enums:Rol.Jefe}">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay usuarios para mostrar."
+                           HorizontalOptions="Center" Margin="0,20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

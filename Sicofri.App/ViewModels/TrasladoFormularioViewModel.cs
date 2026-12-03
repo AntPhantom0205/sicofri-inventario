@@ -156,9 +156,18 @@ public partial class TrasladoFormularioViewModel : ViewModelBase, IQueryAttribut
         ActualizarVistaPrevia();
     }//Fin del metodo OnLoteSeleccionadoChanged
 
-    partial void OnUbicacionDestinoChanged(OpcionUbicacion? value) => ActualizarVistaPrevia();
+    partial void OnUbicacionDestinoChanged(OpcionUbicacion? value)
+    {
+        MensajeError = string.Empty;
+        ActualizarVistaPrevia();
+    }//Fin del metodo OnUbicacionDestinoChanged
 
-    partial void OnCantidadChanged(string value) => ActualizarVistaPrevia();
+    partial void OnCantidadChanged(string value)
+    {
+        // El error anterior ya no aplica: el usuario esta corrigiendo.
+        MensajeError = string.Empty;
+        ActualizarVistaPrevia();
+    }//Fin del metodo OnCantidadChanged
 
     /// <summary>
     /// Al elegir el origen: se traen sus lotes y se arma la lista de destinos sin el.

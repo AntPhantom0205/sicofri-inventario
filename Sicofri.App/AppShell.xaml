@@ -58,7 +58,7 @@
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemUsuarios" Title="Usuarios" Route="usuarios">
-        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:UsuariosPage}" />
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion">

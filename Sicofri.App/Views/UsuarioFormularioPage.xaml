@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.UsuarioFormularioPage"
+             x:DataType="vm:UsuarioFormularioViewModel"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="600">
+
+            <Label Text="Nombre completo" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding Nombre}" Placeholder="Ej.: Juan Pérez Mora" MaxLength="60" />
+
+            <Label Text="Nombre de usuario" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding NombreUsuario}"
+                   Placeholder="Ej.: jperez"
+                   MaxLength="30"
+                   IsSpellCheckEnabled="False"
+                   IsTextPredictionEnabled="False" />
+            <Label Text="Es con el que inicia sesión. Sin espacios; se guarda en minúsculas."
+                   FontSize="12" TextColor="Gray" />
+
+            <Label Text="Rol" FontSize="13" TextColor="Gray" Margin="0,6,0,0" />
+            <Picker ItemsSource="{Binding Roles}" SelectedItem="{Binding RolSeleccionado}" />
+
+            <!-- Solo al editar: casilla para restablecer la contraseña -->
+            <HorizontalStackLayout IsVisible="{Binding EsEdicion}" Spacing="4" Margin="0,8,0,0">
+                <CheckBox IsChecked="{Binding CambiarContrasena}" Color="{StaticResource Primary}" />
+                <Label Text="Restablecer contraseña" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- Contraseña: siempre al crear; al editar, solo si se marcó la casilla -->
+            <VerticalStackLayout IsVisible="{Binding MuestraContrasena}" Spacing="6">
+                <Label Text="Contraseña (mínimo 8 caracteres)" FontSize="13" TextColor="Gray" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Entry Text="{Binding Contrasena}" IsPassword="{Binding OcultarContrasena}" />
+                    <Button Grid.Column="1"
+                            Text="{Binding TextoBotonContrasena}"
+                            Command="{Binding AlternarContrasenaCommand}"
+                            BackgroundColor="{StaticResource FondoTarjeta}"
+                            TextColor="{StaticResource Primary}" />
+                </Grid>
+
+                <Label Text="Confirmar contraseña" FontSize="13" TextColor="Gray" />
+                <Entry Text="{Binding ConfirmarContrasena}" IsPassword="{Binding OcultarContrasena}" />
+            </VerticalStackLayout>
+
+            <!-- ===== Errores y acciones ===== -->
+            <Label IsVisible="{Binding TieneError}"
+                   Text="{Binding MensajeError}"
+                   TextColor="{StaticResource Alerta}"
+                   Margin="0,8,0,0" />
+
+            <Button Text="Guardar"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    Margin="0,12,0,0" />
+
+            <Button Text="Desactivar usuario"
+                    IsVisible="{Binding EsEdicion}"
+                    Command="{Binding DesactivarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="{StaticResource Alerta}"
+                    TextColor="White" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
