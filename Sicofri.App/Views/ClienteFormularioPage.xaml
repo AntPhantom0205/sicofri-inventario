@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             x:Class="Sicofri.App.Views.ClienteFormularioPage"
+             x:DataType="vm:ClienteFormularioViewModel"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="600">
+
+            <!-- Aviso de solo lectura (Empleado) -->
+            <Border IsVisible="{Binding SoloLectura}"
+                    BackgroundColor="{StaticResource FondoTarjeta}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="12" Margin="0,0,0,8">
+                <Label Text="Solo el Jefe y la Secretaria pueden modificar clientes."
+                       FontSize="13" TextColor="{StaticResource Tertiary}" />
+            </Border>
+
+            <Label Text="Nombre del cliente" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding Nombre}" IsReadOnly="{Binding SoloLectura}"
+                   Placeholder="Ej.: Hotel Puntarenas Beach" MaxLength="60" />
+
+            <Label Text="Provincia" FontSize="13" TextColor="Gray" />
+            <Picker ItemsSource="{Binding Provincias}"
+                    SelectedItem="{Binding ProvinciaSeleccionada}"
+                    IsEnabled="{Binding PuedeModificar}" />
+
+            <Label Text="Ubicación (dirección o señas)" FontSize="13" TextColor="Gray" />
+            <Editor Text="{Binding UbicacionDetalle}" IsReadOnly="{Binding SoloLectura}"
+                    Placeholder="Ej.: Paseo de los Turistas, 200 m oeste del muelle"
+                    MaxLength="150" AutoSize="TextChanges" />
+
+            <Label Text="Teléfono (opcional)" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding Telefono}" IsReadOnly="{Binding SoloLectura}"
+                   Keyboard="Telephone" Placeholder="Ej.: 2661-0000" MaxLength="20" />
+
+            <Label Text="Persona de contacto (opcional)" FontSize="13" TextColor="Gray" />
+            <Entry Text="{Binding NombreContacto}" IsReadOnly="{Binding SoloLectura}"
+                   Placeholder="Ej.: María Rojas" MaxLength="60" />
+
+            <Label IsVisible="{Binding EsEdicion}"
+                   Text="{Binding TextoEntregas}"
+                   FontSize="13" TextColor="{StaticResource Primary}"
+                   Margin="0,6,0,0" />
+
+            <!-- ===== Errores y acciones ===== -->
+            <Label IsVisible="{Binding TieneError}"
+                   Text="{Binding MensajeError}"
+                   TextColor="{StaticResource Alerta}"
+                   Margin="0,8,0,0" />
+
+            <Button Text="Guardar"
+                    IsVisible="{Binding PuedeModificar}"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    Margin="0,12,0,0" />
+
+            <Button Text="Eliminar cliente"
+                    IsVisible="{Binding PuedeEliminar}"
+                    Command="{Binding EliminarCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="{StaticResource Alerta}"
+                    TextColor="White" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
