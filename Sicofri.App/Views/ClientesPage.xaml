@@ -62,10 +62,13 @@
                                            FontSize="13" TextColor="Gray"
                                            LineBreakMode="TailTruncation" />
 
-                                    <!-- Opcionales: se ocultan si vienen vacios (null) -->
+                                    <!-- Opcionales: se ocultan si vienen vacíos (null o "") -->
                                     <Label Text="{Binding NombreContacto, StringFormat='Contacto: {0}'}" FontSize="13">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding NombreContacto}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding NombreContacto}" Value="">
                                                 <Setter Property="IsVisible" Value="False" />
                                             </DataTrigger>
                                         </Label.Triggers>
@@ -74,6 +77,9 @@
                                     <Label Text="{Binding Telefono, StringFormat='Tel.: {0}'}" FontSize="13">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding Telefono}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Telefono}" Value="">
                                                 <Setter Property="IsVisible" Value="False" />
                                             </DataTrigger>
                                         </Label.Triggers>

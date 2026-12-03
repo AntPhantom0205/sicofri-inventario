@@ -13,6 +13,9 @@
 
             <!-- Convertidores disponibles en toda la app -->
             <conv:ProvinciaConverter x:Key="ProvinciaConverter" />
+            <conv:EstadoPedidoTextoConverter x:Key="EstadoPedidoTexto" />
+            <conv:EstadoPedidoColorConverter x:Key="EstadoPedidoColor" />
+            
         </ResourceDictionary>
     </Application.Resources>
 </Application>

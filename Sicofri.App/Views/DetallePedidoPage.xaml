@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:dto="clr-namespace:Sicofri.Shared.Dtos.Pedidos;assembly=Sicofri.Shared"
+             x:Class="Sicofri.App.Views.DetallePedidoPage"
+             x:DataType="vm:DetallePedidoViewModel"
+             Title="{Binding Titulo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10" MaximumWidthRequest="700">
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+
+            <!-- ===== Encabezado ===== -->
+            <Border BackgroundColor="White"
+                    Stroke="{StaticResource FondoTarjeta}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16">
+                <VerticalStackLayout Spacing="4">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Pedido.Numero}"
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource Tertiary}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="1"
+                                BackgroundColor="{Binding Pedido.Estado, Converter={StaticResource EstadoPedidoColor}}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12,4">
+                            <Label Text="{Binding Pedido.Estado, Converter={StaticResource EstadoPedidoTexto}}"
+                                   TextColor="White" FontSize="13" FontAttributes="Bold" />
+                        </Border>
+                    </Grid>
+
+                    <Label FontSize="15">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding Pedido.Cliente}" FontAttributes="Bold" />
+                                <Span Text="{Binding Pedido.ProvinciaCliente, StringFormat='  ·  {0}'}" TextColor="Gray" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Label FontSize="14">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding Pedido.FechaEntrega, StringFormat='Entrega: {0:dd/MM/yyyy}'}" />
+                                <Span Text="{Binding Pedido.TotalKg, StringFormat='  ·  Total: {0:N2} kg'}" FontAttributes="Bold" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Lineas ===== -->
+            <Label Text="Productos"
+                   FontSize="17" FontAttributes="Bold"
+                   TextColor="{StaticResource Tertiary}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Pedido.Lineas}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="dto:LineaPedidoDto">
+                        <Border BackgroundColor="{StaticResource FondoTarjeta}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Producto}" FontAttributes="Bold" />
+                                    <Label Text="{Binding CodigoLote, StringFormat='Lote: {0}'}" FontSize="13">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding CodigoLote}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label FontSize="13" TextColor="Gray">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding UbicacionOrigen}" />
+                                                <Span Text="{Binding FechaCaducidad, StringFormat='  ·  vence {0:dd/MM/yyyy}'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Cantidad, StringFormat='{0:N2} kg'}"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- ===== Historial ===== -->
+            <Label Text="Historial"
+                   FontSize="17" FontAttributes="Bold"
+                   TextColor="{StaticResource Tertiary}"
+                   Margin="0,6,0,0" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding TextoCreado}" FontSize="14" />
+                <Label Text="{Binding TextoViaje}" IsVisible="{Binding TieneViaje}" FontSize="14" />
+                <Label Text="{Binding TextoEntregado}" IsVisible="{Binding TieneEntrega}"
+                       FontSize="14" TextColor="{StaticResource Exito}" />
+                <Label Text="{Binding TextoCancelado}" IsVisible="{Binding TieneCancelacion}"
+                       FontSize="14" TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <!-- ===== Acciones (Jefe y Secretaria, solo Armado) ===== -->
+            <Button Text="Cancelar pedido"
+                    IsVisible="{Binding PuedeCancelar}"
+                    Command="{Binding CancelarPedidoCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="{StaticResource Alerta}"
+                    TextColor="White"
+                    Margin="0,12,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

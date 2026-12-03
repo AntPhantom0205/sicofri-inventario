@@ -42,7 +42,7 @@
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemPedidos" Title="Pedidos" Route="pedidos">
-        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:PedidosPage}" />
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemViajes" Title="Viajes" Route="viajes">

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:dto="clr-namespace:Sicofri.Shared.Dtos.Pedidos;assembly=Sicofri.Shared"
+             x:Class="Sicofri.App.Views.PedidosPage"
+             x:DataType="vm:PedidosViewModel"
+             Title="Pedidos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+
+        <VerticalStackLayout Spacing="6">
+            <SearchBar Placeholder="Número (PE-000012) o cliente"
+                       Text="{Binding Busqueda}"
+                       SearchCommand="{Binding CargarCommand}" />
+
+            <Label Text="Estado" FontSize="13" TextColor="Gray" />
+            <Picker ItemsSource="{Binding Estados}"
+                    SelectedItem="{Binding EstadoSeleccionado}" />
+
+            <Label Text="{Binding Resumen}" FontSize="13" TextColor="Gray" />
+
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}"
+                               IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding EstaRefrescando}"
+                     Command="{Binding CargarCommand}"
+                     RefreshColor="{StaticResource Primary}">
+
+            <CollectionView ItemsSource="{Binding Pedidos}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding PedidoElegido}"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReachedCommand="{Binding CargarMasCommand}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dto:PedidoResumenDto">
+                        <Border BackgroundColor="White"
+                                Stroke="{StaticResource FondoTarjeta}"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14" Margin="0,0,0,10">
+                            <VerticalStackLayout Spacing="4">
+
+                                <!-- Numero y etiqueta de estado -->
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Numero}"
+                                           FontSize="16" FontAttributes="Bold"
+                                           TextColor="{StaticResource Tertiary}"
+                                           VerticalOptions="Center" />
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="{Binding Estado, Converter={StaticResource EstadoPedidoColor}}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="10,3">
+                                        <Label Text="{Binding Estado, Converter={StaticResource EstadoPedidoTexto}}"
+                                               TextColor="White" FontSize="12" FontAttributes="Bold" />
+                                    </Border>
+                                </Grid>
+
+                                <Label Text="{Binding Cliente}" FontSize="14" />
+
+                                <Label FontSize="13" TextColor="Gray">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding FechaEntrega, StringFormat='Entrega: {0:dd/MM/yyyy}'}" />
+                                            <Span Text="{Binding TotalKg, StringFormat='  ·  {0:N2} kg'}" />
+                                            <Span Text="{Binding CantidadLineas, StringFormat='  ·  {0} producto(s)'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.Footer>
+                    <ActivityIndicator IsRunning="{Binding CargandoMas}"
+                                       IsVisible="{Binding CargandoMas}"
+                                       Color="{StaticResource Primary}"
+                                       Margin="0,8,0,16" />
+                </CollectionView.Footer>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay pedidos con estos filtros."
+                           HorizontalOptions="Center" Margin="0,20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
