@@ -30,6 +30,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IClienteService, ClienteService>();
         builder.Services.AddSingleton<IPedidoService, PedidoService>();
         builder.Services.AddSingleton<IViajeService, ViajeService>();
+        builder.Services.AddSingleton<IPushService, PushService>();
 
         //Shell 
         builder.Services.AddSingleton<AppShell>();

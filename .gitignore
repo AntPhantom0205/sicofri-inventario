@@ -484,3 +484,5 @@ $RECYCLE.BIN/
 # Credenciales de Firebase: nunca deben subirse
 *firebase-adminsdk*.json
 sicofri-firebase.json
+# Configuración de Firebase de la app (cada instalación usa la suya)
+google-services.json

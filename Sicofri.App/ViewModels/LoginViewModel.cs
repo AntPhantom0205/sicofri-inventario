@@ -9,12 +9,14 @@ public partial class LoginViewModel : ViewModelBase
 {
     private readonly IApiClient _api;
     private readonly ISesionService _sesion;
+    private readonly IPushService _push;
 
-    public LoginViewModel(IApiClient api, ISesionService sesion, INavegacionService navegacion)
+    public LoginViewModel(IApiClient api, ISesionService sesion, IPushService push, INavegacionService navegacion)
         : base(navegacion)
     {
         _api = api;
         _sesion = sesion;
+        _push = push;
 
         NombreUsuario = string.Empty;
         Contrasena = string.Empty;
@@ -41,8 +43,7 @@ public partial class LoginViewModel : ViewModelBase
     public string TextoBotonContrasena => OcultarContrasena ? "Ver" : "Ocultar";
 
     /// <summary>
-    /// En el login, un 401 es "contrasena incorrecta", no "sesinn 
-    /// vencida".
+    /// En el login, un 401 es "contrasena incorrecta", no "sesion vencida".
     /// </summary>
     protected override bool RedirigirSiSesionExpira => false;
 
@@ -53,7 +54,7 @@ public partial class LoginViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// En Sicofri solo el Jefe puede cambiar contrasenas, asi que no hay recuperacion automatica en la app.
+    /// En Sicofri solo el Jefe puede cambiar contrasenas, así que no hay recuperacion automatica en la app.
     /// </summary>
     [RelayCommand]
     private Task OlvidoContrasenaAsync()
@@ -84,8 +85,12 @@ public partial class LoginViewModel : ViewModelBase
             // Por seguridad, la contrasena no se queda en memoria despues de entrar.
             Contrasena = string.Empty;
 
+            // Se registra el celular para avisos push sin esperar: si tarda o falla, no frena el inicio de sesión.
+            // Solo hace algo si el usuario es el Jefe y la app corre en Android.
+            _ = _push.RegistrarSiCorrespondeAsync();
+
             await Navegacion.IrAInicioAsync();
         },
         alError: mensaje => MensajeError = mensaje);
-    }//Fin del metodo IniciarSessionAsync
+    }//Fin del metodo IniciarSesionAsync
 }//Fin de la clase LoginViewModel

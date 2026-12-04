@@ -7,12 +7,14 @@ namespace Sicofri.App;
 public partial class AppShell : Shell
 {
     private readonly ISesionService _sesion;
+    private readonly IPushService _push;
     private bool _iniciado;
 
-    public AppShell(ISesionService sesion)
+    public AppShell(ISesionService sesion, IPushService push)
     {
         InitializeComponent();
         _sesion = sesion;
+        _push = push;
 
         // Rutas que se abren "encima" de otra pantalla, con flecha para volver.
         // Se registran UNA sola vez, al crear el Shell.
@@ -44,6 +46,11 @@ public partial class AppShell : Shell
 
         if (_sesion.EstaActiva)
             await GoToAsync("//inicio");
+        if (_sesion.EstaActiva)
+        {
+            _ = _push.RegistrarSiCorrespondeAsync();
+            await GoToAsync("//inicio");
+        }
     }
 
     /// <summary>
@@ -74,7 +81,9 @@ public partial class AppShell : Shell
         bool confirmar = await DisplayAlertAsync("Cerrar sesión", "¿Desea cerrar la sesión?", "Sí", "No");
         if (!confirmar)
             return;
-
+        // Primero se avisa a la API (necesita la sesion todavia activa), despues se cierra.
+        await _push.DesregistrarAsync();
+        await _sesion.CerrarAsync();
         await _sesion.CerrarAsync();
         ActualizarMenu();
         FlyoutIsPresented = false;
