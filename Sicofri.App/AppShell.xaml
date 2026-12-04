@@ -54,7 +54,7 @@
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemNotificaciones" Title="Notificaciones" Route="notificaciones">
-        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:NotificacionesPage}" />
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemUsuarios" Title="Usuarios" Route="usuarios">
@@ -64,7 +64,10 @@
     <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion">
         <ShellContent ContentTemplate="{DataTemplate views:ConfiguracionPage}" />
     </FlyoutItem>
+    <FlyoutItem Title="Bitácora de entregas" Route="bitacoraentregas" x:Name="ItemBitacora">
+        <ShellContent ContentTemplate="{DataTemplate views:BitacoraEntregasPage}" />
+    </FlyoutItem>
 
-    <!-- Acción (no es una pantalla) -->
+    <!-- Accion (no es una pantalla) -->
     <MenuItem Text="Cerrar sesión" Clicked="OnCerrarSesionClicked" />
 </Shell>

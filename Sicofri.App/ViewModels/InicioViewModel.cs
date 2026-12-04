@@ -131,4 +131,14 @@ public partial class InicioViewModel : ViewModelBase
 
         EstaRefrescando = false;
     }//Fin del metodo CargarAsync
+
+    /// <summary>
+    /// Tocar "Notificaciones pendientes" abre la pantalla de notificaciones.
+    /// </summary>
+    [RelayCommand]
+    private Task IrANotificacionesAsync()
+    {
+        return Navegacion.IrAAsync("//notificaciones");
+    }//Fin del metodo IrANotificacionesAsync
+
 }//Fin de la clase InicioViewModel

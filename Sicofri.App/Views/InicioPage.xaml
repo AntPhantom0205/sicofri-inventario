@@ -20,7 +20,7 @@
                         SelectionMode="Single"
                         SelectedItem="{Binding UbicacionElegida}"
                         Margin="16,0">
-            
+
             <!-- ===== Encabezado: saludo y resumen general ===== -->
             <CollectionView.Header>
                 <VerticalStackLayout Spacing="12" Padding="0,16,0,8">
@@ -64,17 +64,20 @@
                         </Border>
                     </Grid>
 
-                    <!-- Notificaciones (solo Jefe y Secretaria) -->
+                    <!-- Notificaciones (solo Jefe y Secretaria). Tocarlo abre la pantalla de notificaciones -->
                     <Label IsVisible="{Binding MostrarNotificaciones}"
-                        Text="{Binding NotificacionesPendientes, StringFormat='Notificaciones pendientes: {0}'}"
-                        TextColor="{StaticResource Alerta}"
-                        FontAttributes="Bold">
+                           Text="{Binding NotificacionesPendientes, StringFormat='Notificaciones pendientes: {0}'}"
+                           TextColor="{StaticResource Alerta}"
+                           FontAttributes="Bold">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding NotificacionesPendientes}" Value="0">
                                 <Setter Property="TextColor" Value="Gray" />
                                 <Setter Property="FontAttributes" Value="None" />
                             </DataTrigger>
                         </Label.Triggers>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrANotificacionesCommand}" />
+                        </Label.GestureRecognizers>
                     </Label>
 
                     <Label Text="Ubicaciones"

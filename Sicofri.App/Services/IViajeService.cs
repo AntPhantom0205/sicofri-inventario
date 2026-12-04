@@ -21,4 +21,10 @@ public interface IViajeService
     /// Los viajes Programados y En curso del empleado con sesion (el que esta en curso primero).
     /// </summary>
     Task<List<ViajeDto>> ObtenerMisEntregasAsync();
+    /// <summary>
+    /// Historial de viajes (Jefe y Secretaria), con filtros opcionales.
+    /// </summary>
+    Task<ResultadoPaginado<BitacoraViajeDto>> ObtenerBitacoraAsync(
+        EstadoViaje? estado, DateOnly? desde, DateOnly? hasta, int? idEmpleado, int pagina, int tamanoPagina);
+
 }//Fin de la interfaz IViajeService

@@ -74,6 +74,10 @@ public static class MauiProgram
         builder.Services.AddTransient<DetalleViajeViewModel>();
         builder.Services.AddTransient<MisEntregasPage>();
         builder.Services.AddTransient<MisEntregasViewModel>();
+        builder.Services.AddTransient<BitacoraEntregasPage>();
+        builder.Services.AddTransient<BitacoraEntregasViewModel>();
+        builder.Services.AddTransient<NotificacionesPage>();
+        builder.Services.AddTransient<NotificacionesViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

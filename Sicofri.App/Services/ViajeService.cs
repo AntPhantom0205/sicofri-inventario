@@ -1,6 +1,7 @@
 ﻿using Sicofri.Shared.Dtos;
 using Sicofri.Shared.Dtos.Viajes;
 using Sicofri.Shared.Enums;
+using System.Globalization;
 
 namespace Sicofri.App.Services;
 
@@ -44,4 +45,25 @@ public class ViajeService : IViajeService
         => _api.PutAsync<ViajeDto>($"api/viajes/{idViaje}/pedidos/{idPedido}/entregar");
     public Task<List<ViajeDto>> ObtenerMisEntregasAsync()
       => _api.GetAsync<List<ViajeDto>>("api/viajes/mis-entregas");
+    public Task<ResultadoPaginado<BitacoraViajeDto>> ObtenerBitacoraAsync(
+       EstadoViaje? estado, DateOnly? desde, DateOnly? hasta, int? idEmpleado, int pagina, int tamanoPagina)
+    {
+        var parametros = new List<string> { $"pagina={pagina}", $"tamanoPagina={tamanoPagina}" };
+
+        if (estado.HasValue)
+            parametros.Add($"estado={estado.Value}");
+
+        if (desde.HasValue)
+            parametros.Add($"desde={desde.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
+
+        if (hasta.HasValue)
+            parametros.Add($"hasta={hasta.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
+
+        if (idEmpleado.HasValue)
+            parametros.Add($"idEmpleado={idEmpleado.Value}");
+
+        return _api.GetAsync<ResultadoPaginado<BitacoraViajeDto>>(
+            "api/viajes/bitacora?" + string.Join("&", parametros));
+    }//Fin del metodo ObtenerBitacoraAsync
+
 }//Fin de la clase ViajeService

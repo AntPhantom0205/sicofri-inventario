@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:modelos="clr-namespace:Sicofri.App.Models"
+             x:Class="Sicofri.App.Views.NotificacionesPage"
+             x:DataType="vm:NotificacionesViewModel"
+             Title="Notificaciones">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="BotonRevisar" Text="Revisar" Command="{Binding RevisarCommand}" />
+        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+
+        <!-- ===== Pestañas ===== -->
+        <VerticalStackLayout Spacing="8">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+
+                <Button Text="Pendientes"
+                        Command="{Binding MostrarPendientesCommand}"
+                        BackgroundColor="{StaticResource FondoTarjeta}"
+                        TextColor="{StaticResource Primary}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding VerPendientes}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <Button Grid.Column="1"
+                        Text="Atendidas"
+                        Command="{Binding MostrarAtendidasCommand}"
+                        BackgroundColor="{StaticResource FondoTarjeta}"
+                        TextColor="{StaticResource Primary}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding VerAtendidas}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+
+            <Label Text="{Binding Resumen}" FontSize="13" TextColor="Gray" />
+            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                               Color="{StaticResource Primary}" />
+        </VerticalStackLayout>
+
+        <!-- ===== Lista ===== -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding EstaRefrescando}"
+                     Command="{Binding CargarCommand}"
+                     RefreshColor="{StaticResource Primary}">
+
+            <CollectionView ItemsSource="{Binding Notificaciones}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding NotificacionElegida}"
+                            RemainingItemsThreshold="5"
+                            RemainingItemsThresholdReachedCommand="{Binding CargarMasCommand}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modelos:NotificacionTarjeta">
+                        <Border BackgroundColor="White" Stroke="{StaticResource FondoTarjeta}" StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12" Padding="14" Margin="0,0,0,10">
+                            <VerticalStackLayout Spacing="3">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Notificacion.Producto}"
+                                           FontSize="16" FontAttributes="Bold"
+                                           TextColor="{StaticResource Tertiary}" />
+                                    <Label Grid.Column="1" Text="{Binding TextoTipo}"
+                                           FontSize="13" TextColor="Gray" />
+                                </Grid>
+
+                                <Label Text="{Binding TextoUbicacion}" FontSize="14" />
+
+                                <!-- Naranja si está por vencer; rojo si ya venció -->
+                                <Label Text="{Binding TextoCaducidad}" FontAttributes="Bold"
+                                       TextColor="{StaticResource Advertencia}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Vencido}" Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Alerta}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding TextoGenerada}" FontSize="12" TextColor="Gray" />
+                                    <Label Grid.Column="1" Text="›" FontAttributes="Bold"
+                                           TextColor="{StaticResource Primary}" />
+                                </Grid>
+
+                                <Label Text="{Binding TextoAtendida}" IsVisible="{Binding Notificacion.Atendida}"
+                                       FontSize="13" TextColor="{StaticResource Exito}" />
+
+                                <Button Text="Marcar como atendida"
+                                        IsVisible="{Binding PuedeAtender}"
+                                        Command="{Binding AtenderCommand, Source={RelativeSource AncestorType={x:Type vm:NotificacionesViewModel}}, x:DataType=vm:NotificacionesViewModel}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="{StaticResource FondoTarjeta}"
+                                        TextColor="{StaticResource Primary}"
+                                        Margin="0,6,0,0" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.Footer>
+                    <ActivityIndicator IsRunning="{Binding CargandoMas}" IsVisible="{Binding CargandoMas}"
+                                       Color="{StaticResource Primary}" Margin="0,8,0,16" />
+                </CollectionView.Footer>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hay notificaciones en esta pestaña." HorizontalOptions="Center" Margin="0,20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
