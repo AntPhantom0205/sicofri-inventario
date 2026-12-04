@@ -17,4 +17,8 @@ public interface IViajeService
     Task EliminarAsync(int idViaje);
     Task<ViajeDto> IniciarAsync(int idViaje);
     Task<ViajeDto> EntregarPedidoAsync(int idViaje, int idPedido);
+    /// <summary>
+    /// Los viajes Programados y En curso del empleado con sesion (el que esta en curso primero).
+    /// </summary>
+    Task<List<ViajeDto>> ObtenerMisEntregasAsync();
 }//Fin de la interfaz IViajeService

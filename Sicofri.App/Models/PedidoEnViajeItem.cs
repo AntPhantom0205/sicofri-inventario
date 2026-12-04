@@ -6,7 +6,7 @@ namespace Sicofri.App.Models;
 /// Un pedido dentro del detalle de un viaje, con los textos ya armados y si
 /// quien mira puede marcarlo como entregado. Se usa en el detalle (G1) y en Mis entregas (G2).
 /// </summary>
-public record PedidoEnViajeItem(PedidoEnViajeDto Pedido, bool PuedeEntregar)
+public record PedidoEnViajeItem(int IdViaje, PedidoEnViajeDto Pedido, bool PuedeEntregar)
 {
     public bool TieneTelefono => !string.IsNullOrWhiteSpace(Pedido.Telefono);
 

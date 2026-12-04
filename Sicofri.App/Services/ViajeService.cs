@@ -42,4 +42,6 @@ public class ViajeService : IViajeService
 
     public Task<ViajeDto> EntregarPedidoAsync(int idViaje, int idPedido)
         => _api.PutAsync<ViajeDto>($"api/viajes/{idViaje}/pedidos/{idPedido}/entregar");
+    public Task<List<ViajeDto>> ObtenerMisEntregasAsync()
+      => _api.GetAsync<List<ViajeDto>>("api/viajes/mis-entregas");
 }//Fin de la clase ViajeService

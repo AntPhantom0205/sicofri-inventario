@@ -100,7 +100,7 @@ public partial class DetalleViajeViewModel : ViewModelBase, IQueryAttributable
 
         Pedidos.Clear();
         foreach (var pedido in viaje.Pedidos)
-            Pedidos.Add(new PedidoEnViajeItem(pedido, puedeEntregar && pedido.Estado == EstadoPedido.EnViaje));
+            Pedidos.Add(new PedidoEnViajeItem(viaje.IdViaje, pedido, puedeEntregar && pedido.Estado == EstadoPedido.EnViaje));
     }//Fin del metodo MostrarViaje
 
     //Acciones

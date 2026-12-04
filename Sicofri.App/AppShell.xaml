@@ -50,7 +50,7 @@
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemMisEntregas" Title="Mis entregas" Route="misentregas">
-        <ShellContent ContentTemplate="{DataTemplate views:PendientePage}" />
+        <ShellContent ContentTemplate="{DataTemplate views:MisEntregasPage}" />
     </FlyoutItem>
 
     <FlyoutItem x:Name="ItemNotificaciones" Title="Notificaciones" Route="notificaciones">
