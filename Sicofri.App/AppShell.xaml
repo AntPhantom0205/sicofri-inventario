@@ -41,6 +41,10 @@
         <ShellContent ContentTemplate="{DataTemplate views:ClientesPage}" />
     </FlyoutItem>
 
+    <FlyoutItem x:Name="ItemMapaClientes" Title="Mapa de clientes" Route="mapaclientes">
+        <ShellContent ContentTemplate="{DataTemplate views:MapaClientesPage}" />
+    </FlyoutItem>
+
     <FlyoutItem x:Name="ItemPedidos" Title="Pedidos" Route="pedidos">
         <ShellContent ContentTemplate="{DataTemplate views:PedidosPage}" />
     </FlyoutItem>

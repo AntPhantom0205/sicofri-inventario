@@ -49,4 +49,10 @@ public class ClienteService : IClienteService
     {
         return _api.DeleteAsync($"api/clientes/{idCliente}");
     }//Fin del metodo EliminarAsync 
+
+    public Task<List<ProvinciaClientesDto>> ObtenerPorProvinciaAsync()
+    {
+        return _api.GetAsync<List<ProvinciaClientesDto>>("api/clientes/por-provincia");
+    }//Fin del metodo ObtenerPorProvinciaAsync
+
 }//Fin de la clase ClienteService

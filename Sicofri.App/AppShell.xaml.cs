@@ -45,8 +45,6 @@ public partial class AppShell : Shell
         ActualizarMenu();
 
         if (_sesion.EstaActiva)
-            await GoToAsync("//inicio");
-        if (_sesion.EstaActiva)
         {
             _ = _push.RegistrarSiCorrespondeAsync();
             await GoToAsync("//inicio");
@@ -64,12 +62,12 @@ public partial class AppShell : Shell
         bool esSecretaria = usuario?.Rol == Rol.Secretaria;
         bool esEmpleado = usuario?.Rol == Rol.Empleado;
 
-        ItemViajes.IsVisible = esJefe || esSecretaria;
         ItemNotificaciones.IsVisible = esJefe || esSecretaria;
         ItemMisEntregas.IsVisible = esEmpleado;
         ItemUsuarios.IsVisible = esJefe;
         ItemConfiguracion.IsVisible = esJefe;
         ItemViajes.IsVisible = true;
+        ItemMapaClientes.IsVisible = true;
         ItemBitacora.IsVisible = esJefe || esSecretaria;
 
         LblNombre.Text = usuario?.Nombre ?? string.Empty;
@@ -83,7 +81,6 @@ public partial class AppShell : Shell
             return;
         // Primero se avisa a la API (necesita la sesion todavia activa), despues se cierra.
         await _push.DesregistrarAsync();
-        await _sesion.CerrarAsync();
         await _sesion.CerrarAsync();
         ActualizarMenu();
         FlyoutIsPresented = false;

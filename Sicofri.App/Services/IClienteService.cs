@@ -13,4 +13,9 @@ public interface IClienteService
     Task<ClienteDto> CrearAsync(CrearClienteRequest datos);
     Task<ClienteDto> ActualizarAsync(int idCliente, ActualizarClienteRequest datos);
     Task EliminarAsync(int idCliente);
+
+    /// <summary>
+    /// Las 7 provincias con sus clientes y entregas (datos del mapa).
+    /// </summary>
+    Task<List<ProvinciaClientesDto>> ObtenerPorProvinciaAsync();
 }//Fin de la interfaz IClienteService
