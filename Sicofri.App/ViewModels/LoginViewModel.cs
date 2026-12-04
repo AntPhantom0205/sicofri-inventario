@@ -37,10 +37,15 @@ public partial class LoginViewModel : ViewModelBase
     public bool TieneError => !string.IsNullOrEmpty(MensajeError);
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TextoBotonContrasena))]
+    [NotifyPropertyChangedFor(nameof(IconoContrasena))]
     public partial bool OcultarContrasena { get; set; }
 
-    public string TextoBotonContrasena => OcultarContrasena ? "Ver" : "Ocultar";
+    /// <summary>Ojo abierto = "mostrar la contraseña"; ojo tachado = "ocultarla".</summary>
+    public string IconoContrasena => OcultarContrasena ? "icono_ojo.png" : "icono_ojo_tachado.png";
+
+    /// <summary>Version de la app (sale del .csproj: ApplicationDisplayVersion).</summary>
+    public string PieDePagina { get; } =
+        $"v{AppInfo.Current.VersionString} • Todos los derechos reservados • Calimar";
 
     /// <summary>
     /// En el login, un 401 es "contrasena incorrecta", no "sesion vencida".

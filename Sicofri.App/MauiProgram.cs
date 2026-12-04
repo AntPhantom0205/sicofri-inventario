@@ -2,6 +2,8 @@
 using Sicofri.App.Services;
 using Sicofri.App.ViewModels;
 using Sicofri.App.Views;
+using Microsoft.Maui.Handlers;
+using Sicofri.App.Controls;
 
 namespace Sicofri.App;
 
@@ -12,11 +14,12 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .ConfigureFonts(fonts =>
-            {
-                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-            });
+           .ConfigureFonts(fonts =>
+           {
+               fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+               fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+               fonts.AddFont("Montserrat-Bold.ttf", "MontserratBold");
+           });
 
         //Servicios (una instancia para toda la app)
         builder.Services.AddSingleton<ISesionService, SesionService>();
@@ -82,6 +85,26 @@ public static class MauiProgram
         builder.Services.AddTransient<NotificacionesViewModel>();
         builder.Services.AddTransient<MapaClientesPage>();
         builder.Services.AddTransient<MapaClientesViewModel>();
+
+        // Las EntradaSinBorde (login) no dibujan la linea de Android ni el borde de Windows:
+        // el marco redondeado lo pone el Border que las rodea.
+        EntryHandler.Mapper.AppendToMapping("SinBorde", (handler, view) =>
+        {
+            if (view is not EntradaSinBorde)
+                return;
+
+#if ANDROID
+            handler.PlatformView.BackgroundTintList =
+                Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#elif WINDOWS
+            var transparente = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+            handler.PlatformView.Resources["TextControlBackgroundFocused"] = transparente;
+            handler.PlatformView.Resources["TextControlBackgroundPointerOver"] = transparente;
+            handler.PlatformView.Resources["TextControlBorderBrushFocused"] = transparente;
+            handler.PlatformView.Resources["TextControlBorderBrushPointerOver"] = transparente;
+#endif
+        });
 
 #if DEBUG
         builder.Logging.AddDebug();
