@@ -101,7 +101,7 @@ public partial class InicioViewModel : ViewModelBase
     public async Task CargarAsync()
     {
         var usuario = _sesion.Actual;
-        Saludo = usuario is null ? "Bienvenido" : $"Bienvenido, {usuario.Nombre}";
+        Saludo = usuario is null ? "¡Bienvenido!" : $"¡Bienvenido, {usuario.Nombre}!";
         Rol = usuario is null ? string.Empty : $"Rol: {usuario.Rol}";
         MostrarNotificaciones = _sesion.TieneRol(Shared.Enums.Rol.Jefe) || _sesion.TieneRol(Shared.Enums.Rol.Secretaria);
 

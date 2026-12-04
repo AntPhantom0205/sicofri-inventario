@@ -4,18 +4,23 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:views="clr-namespace:Sicofri.App.Views"
        Shell.FlyoutBehavior="Flyout"
-       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.BackgroundColor="{StaticResource Tertiary}"
        Shell.ForegroundColor="White"
        Shell.TitleColor="White"
        Title="Sicofri">
 
-    <!-- Encabezado del menú: nombre y rol del usuario -->
+    <!-- Encabezado del menu: logo, nombre de la app y del usuario -->
     <Shell.FlyoutHeader>
-        <VerticalStackLayout Padding="20,30,20,20" Spacing="4"
-                             BackgroundColor="{StaticResource Primary}">
-            <Label Text="Sicofri" FontSize="26" FontAttributes="Bold" TextColor="White" />
+        <VerticalStackLayout Padding="20,30,20,20" Spacing="6"
+                             BackgroundColor="{StaticResource Tertiary}">
+            <Image Source="logo_calimar_blanco.png"
+                   HeightRequest="70"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Start" />
+            <Label Text="Sicofri" FontFamily="MontserratBold" FontSize="24" TextColor="White"
+                   Margin="0,8,0,0" />
             <Label x:Name="LblNombre" FontSize="16" TextColor="White" />
-            <Label x:Name="LblRol" FontSize="13" TextColor="{StaticResource Secondary}" />
+            <Label x:Name="LblRol" FontSize="13" TextColor="{StaticResource TextoSuave}" />
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
 

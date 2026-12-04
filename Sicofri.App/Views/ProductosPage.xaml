@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
@@ -9,8 +9,8 @@
              Title="{Binding Titulo}">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="+ Nuevo" Command="{Binding NuevoCommand}" />
-        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+        <ToolbarItem Text="+ Nuevo" IconImageSource="icono_agregar.png" Command="{Binding NuevoCommand}" />
+        <ToolbarItem Text="Actualizar" IconImageSource="icono_actualizar.png" Command="{Binding CargarCommand}" />
     </ContentPage.ToolbarItems>
 
     <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">

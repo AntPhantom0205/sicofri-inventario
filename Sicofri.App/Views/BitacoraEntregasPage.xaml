@@ -9,7 +9,7 @@
              Title="Bitácora de entregas">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Actualizar" Command="{Binding CargarCommand}" />
+        <ToolbarItem Text="Actualizar" IconImageSource="icono_actualizar.png" Command="{Binding CargarCommand}" />
     </ContentPage.ToolbarItems>
 
     <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">

@@ -17,7 +17,12 @@
     <Color x:Key="Alerta">#C62828</Color>
     <Color x:Key="Advertencia">#EF6C00</Color>
     <Color x:Key="Exito">#2E7D32</Color>
-    
+
+    <!-- Colores para las pantallas oscuras (login e inicio) -->
+    <Color x:Key="TextoSuave">#A8C4D8</Color>
+    <Color x:Key="CelesteClaro">#9CCBEB</Color>
+    <Color x:Key="Coral">#FF8A65</Color>
+
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>
