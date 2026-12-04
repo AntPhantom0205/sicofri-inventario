@@ -16,4 +16,6 @@ public interface IViajeService
     Task<List<ViajeDto>> ObtenerMisEntregasAsync(int idEmpleado);
     Task<ResultadoPaginado<BitacoraViajeDto>> ObtenerBitacoraAsync(
         EstadoViaje? estado, DateOnly? desde, DateOnly? hasta, int? idEmpleado, int pagina, int tamanoPagina);
+    Task<List<EncargadoDto>> ObtenerEmpleadosAsync();
+    Task<ViajeDto> ActualizarAsync(int idViaje, ActualizarViajeRequest datos, int idUsuario, bool esAdministrativo);
 }//Fin de la interfaz IViajeService

@@ -51,6 +51,13 @@ public class ViajeService : IViajeService
         return ConvertirADto(await ObtenerOFallarAsync(idViaje));
     }//Fin del metodo ObtenerPorIdAsync
 
+    /// <summary>Empleados que pueden ser encargados: solo id y nombre.</summary>
+    public async Task<List<EncargadoDto>> ObtenerEmpleadosAsync()
+    {
+        var empleados = await _viajes.ObtenerEmpleadosActivosAsync();
+        return empleados.Select(e => new EncargadoDto(e.IdUsuario, e.Nombre)).ToList();
+    }//Fin del metodo ObtenerEmpleadosAsync
+
     //Programar
 
     public async Task<ViajeDto> CrearAsync(CrearViajeRequest datos, int idUsuario)
@@ -80,12 +87,18 @@ public class ViajeService : IViajeService
         return ConvertirADto(await ObtenerOFallarAsync(viaje.IdViaje));
     }//Fin del metodo CrearAsync
 
-    public async Task<ViajeDto> ActualizarAsync(int idViaje, ActualizarViajeRequest datos)
+    /// <summary>
+    /// Modifica un viaje Programado. Jefe y Secretaria pueden modificar cualquiera;
+    /// un empleado, solo los viajes de los que es encargado.
+    /// </summary>
+    public async Task<ViajeDto> ActualizarAsync(int idViaje, ActualizarViajeRequest datos,
+        int idUsuario, bool esAdministrativo)
     {
         DateOnly hoy = ReglasCaducidad.HoyEnCostaRica();
         var viaje = await ObtenerOFallarAsync(idViaje);
 
         ValidarEstado(viaje, EstadoViaje.Programado, "modificar");
+        ValidarEsEncargado(viaje, idUsuario, puedeSinSerEncargado: esAdministrativo);
         ValidarFechaViaje(datos.Fecha, hoy);
 
         var encargadosNuevos = await ValidarEncargadosAsync(datos.IdsEncargados);
@@ -256,9 +269,13 @@ public class ViajeService : IViajeService
     /// Solo los encargados del viaje (o el Jefe) pueden iniciarlo y 
     /// registrar entregas.
     /// </summary>
-    private static void ValidarEsEncargado(Viaje viaje, int idUsuario, bool esJefe)
+    /// <summary>
+    /// Solo los encargados del viaje pueden realizar la acción, salvo quien tenga permiso
+    /// sin serlo (el Jefe para iniciar y entregar; Jefe y Secretaria para modificar).
+    /// </summary>
+    private static void ValidarEsEncargado(Viaje viaje, int idUsuario, bool puedeSinSerEncargado)
     {
-        if (!esJefe && viaje.Encargados.All(e => e.IdUsuario != idUsuario))
+        if (!puedeSinSerEncargado && viaje.Encargados.All(e => e.IdUsuario != idUsuario))
         {
             throw new ReglaNegocioException(
                 $"Solo los encargados del viaje {NumeroViaje.Formatear(viaje.IdViaje)} pueden realizar esta acción.",
@@ -437,4 +454,9 @@ public class ViajeService : IViajeService
             p.UsuarioEntrega?.Nombre,
             lineas);
     }//Fin del metodo ConvertirPedido
+
+    public Task<ViajeDto> ActualizarAsync(int idViaje, ActualizarViajeRequest datos)
+    {
+        throw new NotImplementedException();
+    }
 }//Fin de la clase ViajeService

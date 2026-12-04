@@ -246,6 +246,9 @@ public partial class PedidoFormularioViewModel : ViewModelBase, IQueryAttributab
             : $"Disponible: {disponible:N2} kg";
     }//Fin del metodo OnLoteAgregarChanged
 
+    /// <summary>Al elegir otro cliente, el error anterior ya no aplica.</summary>
+    partial void OnClienteSeleccionadoChanged(OpcionCliente? value) => MensajeError = string.Empty;
+
     partial void OnCantidadAgregarChanged(string value) => ErrorLinea = string.Empty;
 
     /// <summary>
@@ -310,13 +313,16 @@ public partial class PedidoFormularioViewModel : ViewModelBase, IQueryAttributab
         SinLotes = LotesDisponibles.Count == 0;
         CantidadAgregar = string.Empty;
 
+        MensajeError = string.Empty;
         ActualizarTotal();
         RevisarFechas();
+
     }//Fin del metodo AgregarLinea
 
     [RelayCommand]
     private void QuitarLinea(LineaEnFormulario linea)
     {
+        MensajeError = string.Empty;
         Lineas.Remove(linea);
         ActualizarTotal();
         RevisarFechas();
@@ -330,6 +336,8 @@ public partial class PedidoFormularioViewModel : ViewModelBase, IQueryAttributab
 
     partial void OnFechaEntregaChanged(DateTime? value)
     {
+        MensajeError = string.Empty;
+
         if (!_listo)
             return;
 

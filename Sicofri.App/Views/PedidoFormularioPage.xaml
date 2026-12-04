@@ -79,7 +79,7 @@
                     <Picker ItemsSource="{Binding LotesDisponibles}" SelectedItem="{Binding LoteAgregar}" />
 
                     <Label IsVisible="{Binding SinLotes}"
-                           Text="No hay lotes disponibles aquí que venzan después de la fecha de entrega."
+                           Text="No hay más lotes para agregar desde esta ubicación: no tienen existencia, ya están en el pedido o vencen antes de la fecha de entrega."
                            FontSize="13" TextColor="{StaticResource Advertencia}" />
 
                     <Label Text="{Binding TextoDisponible}" FontSize="13" TextColor="{StaticResource Primary}" />

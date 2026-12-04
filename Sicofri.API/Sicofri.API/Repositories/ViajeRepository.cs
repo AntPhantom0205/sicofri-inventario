@@ -3,6 +3,7 @@ using Sicofri.API.Data;
 using Sicofri.API.Entities;
 using Sicofri.API.Repositories.Interfaces;
 using Sicofri.Shared.Enums;
+using Sicofri.Shared.Enums;
 
 namespace Sicofri.API.Repositories;
 
@@ -144,4 +145,14 @@ public class ViajeRepository : IViajeRepository
             .Include(v => v.Pedidos).ThenInclude(p => p.Lineas).ThenInclude(l => l.Producto).ThenInclude(pr => pr.Ubicacion)
             .AsSplitQuery();
     }//Fin del metodo ConDetalleCompleto
+
+    public async Task<List<Usuario>> ObtenerEmpleadosActivosAsync()
+    {
+        return await _db.Usuarios
+            .AsNoTracking()
+            .Where(u => u.Activo && u.Rol == Rol.Empleado)
+            .OrderBy(u => u.Nombre)
+            .ToListAsync();
+    }//Fin del metodo ObtenerEmpleadosActivosAsync
+
 }//Fin de la clase ViajeRepository

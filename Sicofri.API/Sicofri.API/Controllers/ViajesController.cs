@@ -9,9 +9,9 @@ using Sicofri.Shared.Enums;
 namespace Sicofri.API.Controllers;
 
 /// <summary>
-/// Viajes de entrega. Jefe y Secretaria los programan; los empleados encargados \
-/// (o el Jefe)
-/// los inician y registran las entregas.
+/// Viajes de entrega. Todos los roles consultan; Jefe y Secretaria programan y eliminan;
+/// los encargados (o Jefe y Secretaria) modifican un viaje Programado;
+/// los encargados (o el Jefe) lo inician y registran las entregas.
 /// </summary>
 [ApiController]
 [Route("api/viajes")]
@@ -28,9 +28,8 @@ public class ViajesController : ControllerBase
         _viajeService = viajeService;
     }
 
-    /// <summary>Lista de viajes con filtros por estado y rango de fechas.</summary>
+    /// <summary>Lista de viajes con filtros por estado y rango de fechas. Todos los roles.</summary>
     [HttpGet]
-    [Authorize(Roles = RolesAdministrativos)]
     public async Task<ActionResult<ResultadoPaginado<ViajeResumenDto>>> Buscar(
         [FromQuery] EstadoViaje? estado,
         [FromQuery] DateOnly? desde,
@@ -41,8 +40,8 @@ public class ViajesController : ControllerBase
         return Ok(await _viajeService.BuscarAsync(estado, desde, hasta, pagina, tamanoPagina));
     }//Fin del metodo Buscar
 
+    /// <summary>Detalle de un viaje. Todos los roles.</summary>
     [HttpGet("{id:int}")]
-    [Authorize(Roles = RolesAdministrativos)]
     public async Task<ActionResult<ViajeDto>> ObtenerPorId(int id)
     {
         return Ok(await _viajeService.ObtenerPorIdAsync(id));
@@ -57,7 +56,17 @@ public class ViajesController : ControllerBase
     public async Task<ActionResult<List<ViajeDto>>> ObtenerMisEntregas()
     {
         return Ok(await _viajeService.ObtenerMisEntregasAsync(User.ObtenerIdUsuario()));
-    }
+    }//Fin del metodo ObtenerMisEntregas
+
+    /// <summary>
+    /// Empleados activos que pueden ser encargados de un viaje (solo id y nombre).
+    /// Todos los roles: la Secretaria la necesita para programar y el empleado encargado para modificar.
+    /// </summary>
+    [HttpGet("empleados")]
+    public async Task<ActionResult<List<EncargadoDto>>> ObtenerEmpleados()
+    {
+        return Ok(await _viajeService.ObtenerEmpleadosAsync());
+    }//Fin del metodo ObtenerEmpleados
 
     /// <summary>
     /// Bitacora de entregas: historial de todos los viajes.
@@ -85,12 +94,15 @@ public class ViajesController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, viaje);
     }//Fin del metodo Crear
 
-    /// <summary>Modifica un viaje Programado.</summary>
+    /// <summary>
+    /// Modifica un viaje Programado. Jefe y Secretaria, cualquiera;
+    /// un empleado, solo si es encargado de ese viaje.
+    /// </summary>
     [HttpPut("{id:int}")]
-    [Authorize(Roles = RolesAdministrativos)]
     public async Task<ActionResult<ViajeDto>> Actualizar(int id, ActualizarViajeRequest datos)
     {
-        return Ok(await _viajeService.ActualizarAsync(id, datos));
+        bool esAdministrativo = User.IsInRole(nameof(Rol.Jefe)) || User.IsInRole(nameof(Rol.Secretaria));
+        return Ok(await _viajeService.ActualizarAsync(id, datos, User.ObtenerIdUsuario(), esAdministrativo));
     }//Fin del metodo Actualizar
 
     /// <summary>Elimina un viaje Programado; sus pedidos quedan libres.</summary>

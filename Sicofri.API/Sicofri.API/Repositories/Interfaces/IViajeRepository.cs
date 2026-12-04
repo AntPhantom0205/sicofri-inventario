@@ -18,4 +18,6 @@ public interface IViajeRepository
     void Eliminar(Viaje viaje);
     void EliminarEncargados(IEnumerable<ViajeEncargado> encargados);
     Task GuardarCambiosAsync();
+    /// <summary>Empleados activos (rol Empleado), para elegir encargados de un viaje.</summary>
+    Task<List<Usuario>> ObtenerEmpleadosActivosAsync();
 }//Fin de la Interfaz IViajeRepository
