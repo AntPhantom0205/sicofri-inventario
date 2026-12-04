@@ -29,6 +29,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<INotificacionService, NotificacionService>();
         builder.Services.AddSingleton<IClienteService, ClienteService>();
         builder.Services.AddSingleton<IPedidoService, PedidoService>();
+        builder.Services.AddSingleton<IViajeService, ViajeService>();
 
         //Shell 
         builder.Services.AddSingleton<AppShell>();
@@ -65,6 +66,12 @@ public static class MauiProgram
         builder.Services.AddTransient<DetallePedidoViewModel>();
         builder.Services.AddTransient<PedidoFormularioPage>();
         builder.Services.AddTransient<PedidoFormularioViewModel>();
+        builder.Services.AddTransient<ViajesPage>();
+        builder.Services.AddTransient<ViajesViewModel>();
+        builder.Services.AddTransient<ViajeFormularioPage>();
+        builder.Services.AddTransient<ViajeFormularioViewModel>();
+        builder.Services.AddTransient<DetalleViajePage>();
+        builder.Services.AddTransient<DetalleViajeViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

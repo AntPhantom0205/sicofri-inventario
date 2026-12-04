@@ -15,7 +15,9 @@
             <conv:ProvinciaConverter x:Key="ProvinciaConverter" />
             <conv:EstadoPedidoTextoConverter x:Key="EstadoPedidoTexto" />
             <conv:EstadoPedidoColorConverter x:Key="EstadoPedidoColor" />
-            
+            <conv:EstadoViajeTextoConverter x:Key="EstadoViajeTexto" />
+            <conv:EstadoViajeColorConverter x:Key="EstadoViajeColor" />
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

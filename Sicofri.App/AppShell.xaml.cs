@@ -23,6 +23,8 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("formulariocliente", typeof(ClienteFormularioPage));
         Routing.RegisterRoute("detallepedido", typeof(DetallePedidoPage));
         Routing.RegisterRoute("formulariopedido", typeof(PedidoFormularioPage));
+        Routing.RegisterRoute("formularioviaje", typeof(ViajeFormularioPage));
+        Routing.RegisterRoute("detalleviaje", typeof(DetalleViajePage));
 
         Loaded += OnLoaded;
     }
@@ -60,6 +62,7 @@ public partial class AppShell : Shell
         ItemMisEntregas.IsVisible = esEmpleado;
         ItemUsuarios.IsVisible = esJefe;
         ItemConfiguracion.IsVisible = esJefe;
+        ItemViajes.IsVisible = true;
 
         LblNombre.Text = usuario?.Nombre ?? string.Empty;
         LblRol.Text = usuario?.Rol.ToString() ?? string.Empty;
