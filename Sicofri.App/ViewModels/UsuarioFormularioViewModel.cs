@@ -83,10 +83,14 @@ public partial class UsuarioFormularioViewModel : ViewModelBase, IQueryAttributa
     public partial string ConfirmarContrasena { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TextoBotonContrasena))]
+    [NotifyPropertyChangedFor(nameof(IconoContrasena))]
     public partial bool OcultarContrasena { get; set; }
 
-    public string TextoBotonContrasena => OcultarContrasena ? "Ver" : "Ocultar";
+    /// <summary>
+    /// Ojo abierto = "mostrar la contraseña"; 
+    /// ojo tachado = "ocultarla" (igual que el login).
+    /// </summary>
+    public string IconoContrasena => OcultarContrasena ? "icono_ojo.png" : "icono_ojo_tachado.png";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TieneError))]

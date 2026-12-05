@@ -4,56 +4,54 @@
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
              x:Class="Sicofri.App.Views.ConfiguracionPage"
              x:DataType="vm:ConfiguracionViewModel"
-             Title="Configuración">
+             Title="Configuración"
+             Style="{StaticResource PaginaOscura}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="10" MaximumWidthRequest="600">
+        <VerticalStackLayout Padding="16,14,16,24" Spacing="14" MaximumWidthRequest="600">
 
             <!-- ===== Dias de anticipacion ===== -->
-            <Border BackgroundColor="White"
-                    Stroke="{StaticResource FondoTarjeta}"
-                    StrokeThickness="2"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="16">
-                <VerticalStackLayout Spacing="8">
+            <Border Style="{StaticResource TarjetaOscura}" Margin="0" Padding="18,16">
+                <VerticalStackLayout Spacing="10">
 
                     <Label Text="Alertas de caducidad"
-                           FontSize="18" FontAttributes="Bold"
-                           TextColor="{StaticResource Tertiary}" />
+                           FontFamily="MontserratBold" FontSize="18"
+                           TextColor="White" />
 
-                    <Label Text="Avisar con esta anticipación:" FontSize="14" />
+                    <Label Text="Avisar con esta anticipación:" FontSize="15" TextColor="{StaticResource TextoSuave}" />
 
-                    <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="16">
+                    <!-- − [ 10 dias ] + -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,4">
                         <Button Text="−"
                                 Command="{Binding RestarDiaCommand}"
-                                WidthRequest="48" HeightRequest="48"
-                                FontSize="22" Padding="0"
-                                BackgroundColor="{StaticResource FondoTarjeta}"
-                                TextColor="{StaticResource Primary}" />
+                                Style="{StaticResource BotonSecundario}"
+                                WidthRequest="52" HeightRequest="52"
+                                CornerRadius="26"
+                                FontSize="24" Padding="0" />
 
                         <Label Grid.Column="1"
                                Text="{Binding TextoDias}"
-                               FontSize="22" FontAttributes="Bold"
-                               TextColor="{StaticResource Primary}"
-                               VerticalOptions="Center"
-                               MinimumWidthRequest="110"
-                               HorizontalTextAlignment="Center" />
+                               FontFamily="MontserratBold" FontSize="24"
+                               TextColor="{StaticResource CelesteClaro}"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center" />
 
                         <Button Grid.Column="2"
                                 Text="+"
                                 Command="{Binding SumarDiaCommand}"
-                                WidthRequest="48" HeightRequest="48"
-                                FontSize="22" Padding="0"
-                                BackgroundColor="{StaticResource FondoTarjeta}"
-                                TextColor="{StaticResource Primary}" />
+                                Style="{StaticResource BotonSecundario}"
+                                WidthRequest="52" HeightRequest="52"
+                                CornerRadius="26"
+                                FontSize="24" Padding="0" />
                     </Grid>
 
-                    <Label FontSize="13" TextColor="Gray"
+                    <Label FontSize="14" TextColor="{StaticResource TextoSuave}"
                            Text="Los lotes empacados y congelados propios aparecen «en riesgo» (en naranja) cuando les quedan estos días o menos para vencer." />
 
-                    <Label Text="{Binding TextoReglaFresco}" FontSize="13" TextColor="Gray" />
+                    <Label Text="{Binding TextoReglaFresco}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
 
                     <Button Text="Guardar"
+                            Style="{StaticResource BotonPrincipal}"
                             Command="{Binding GuardarCommand}"
                             IsEnabled="{Binding NoEstaOcupado}"
                             Margin="0,6,0,0" />
@@ -61,36 +59,31 @@
             </Border>
 
             <!-- ===== Revision manual ===== -->
-            <Border BackgroundColor="White"
-                    Stroke="{StaticResource FondoTarjeta}"
-                    StrokeThickness="2"
-                    StrokeShape="RoundRectangle 12"
-                    Padding="16">
-                <VerticalStackLayout Spacing="8">
+            <Border Style="{StaticResource TarjetaOscura}" Margin="0" Padding="18,16">
+                <VerticalStackLayout Spacing="10">
 
                     <Label Text="Revisión de caducidades"
-                           FontSize="18" FontAttributes="Bold"
-                           TextColor="{StaticResource Tertiary}" />
+                           FontFamily="MontserratBold" FontSize="18"
+                           TextColor="White" />
 
-                    <Label FontSize="13" TextColor="Gray"
+                    <Label FontSize="14" TextColor="{StaticResource TextoSuave}"
                            Text="La revisión automática se ejecuta todos los días a las 6:00 a. m. Si acaba de cambiar los días de anticipación o de registrar lotes, puede ejecutarla ahora para generar las notificaciones." />
 
                     <Button Text="Revisar caducidades ahora"
+                            Style="{StaticResource BotonSecundario}"
                             Command="{Binding RevisarAhoraCommand}"
-                            IsEnabled="{Binding NoEstaOcupado}"
-                            BackgroundColor="{StaticResource FondoTarjeta}"
-                            TextColor="{StaticResource Primary}" />
+                            IsEnabled="{Binding NoEstaOcupado}" />
 
                     <Label IsVisible="{Binding HayResultado}"
                            Text="{Binding ResultadoRevision}"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource Primary}" />
+                           FontSize="15" FontAttributes="Bold"
+                           TextColor="{StaticResource CelesteClaro}" />
                 </VerticalStackLayout>
             </Border>
 
             <ActivityIndicator IsRunning="{Binding EstaOcupado}"
                                IsVisible="{Binding EstaOcupado}"
-                               Color="{StaticResource Primary}" />
+                               Color="White" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
