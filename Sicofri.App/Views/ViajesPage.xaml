@@ -8,7 +8,7 @@
              Title="Viajes">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem x:Name="BotonProgramar" Text="+ Programar viaje" IconImageSource="icono_agregar.png" Command="{Binding ProgramarCommand}" />
+		<ToolbarItem x:Name="BotonProgramar" Text="+ Programar viaje" IconImageSource="icono_agregar.png" Command="{Binding ProgramarCommand}" />
         <ToolbarItem Text="Actualizar" IconImageSource="icono_actualizar.png" Command="{Binding CargarCommand}" />
     </ContentPage.ToolbarItems>
 
