@@ -383,9 +383,10 @@ public partial class LoteFormularioViewModel : ViewModelBase, IQueryAttributable
             return;
 
         bool confirmado = await Navegacion.ConfirmarAsync(
-            "Eliminar lote",
-            $"¿Eliminar {_loteOriginal.Nombre} ({_loteOriginal.Cantidad:N2} kg en {_loteOriginal.NombreUbicacion})? " +
-            "Esta acción no se puede deshacer.");
+     "Eliminar lote",
+     $"¿Eliminar {_loteOriginal.Nombre} ({_loteOriginal.Cantidad:N2} kg en {_loteOriginal.NombreUbicacion})? " +
+     "Esta acción no se puede deshacer.",
+     esPeligroso: true);
 
         if (!confirmado)
             return;

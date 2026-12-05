@@ -71,7 +71,8 @@ public partial class UsuariosViewModel : ViewModelBase
         if (usuario.Rol == Rol.Jefe)
         {
             await Navegacion.MostrarMensajeAsync("Cuenta del Jefe",
-                "La cuenta del Jefe no se modifica desde esta pantalla.");
+     "La cuenta del Jefe no se modifica desde esta pantalla.",
+     TipoDialogo.Informacion);
         }
         else
         {

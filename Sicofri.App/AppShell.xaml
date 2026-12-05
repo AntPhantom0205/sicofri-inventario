@@ -65,17 +65,18 @@
         </DataTemplate>
     </Shell.ItemTemplate>
 
-    <!-- Las acciones del menu (Cerrar sesion), en coral para distinguirlas -->
+    <!-- Las acciones del menu (Cerrar sesion), en coral para distinguirlas.
+         El Shell envuelve cada MenuItem en un BaseShellItem: por eso se usa Title y FlyoutIcon. -->
     <Shell.MenuItemTemplate>
-        <DataTemplate x:DataType="MenuItem">
-            <Grid ColumnDefinitions="4,Auto,*" ColumnSpacing="16" HeightRequest="52" Margin="0,8,0,0">
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="4,Auto,*" ColumnSpacing="16" HeightRequest="52">
                 <Image Grid.Column="1"
-                       Source="{Binding IconImageSource}"
+                       Source="{Binding FlyoutIcon}"
                        WidthRequest="22" HeightRequest="22"
                        Margin="12,0,0,0"
                        VerticalOptions="Center" />
                 <Label Grid.Column="2"
-                       Text="{Binding Text}"
+                       Text="{Binding Title}"
                        TextColor="{StaticResource Coral}"
                        FontSize="16"
                        VerticalOptions="Center" />

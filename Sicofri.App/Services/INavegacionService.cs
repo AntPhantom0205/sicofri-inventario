@@ -8,8 +8,19 @@ public interface INavegacionService
 {
     Task IrAInicioAsync();
     Task IrALoginAsync();
-    Task MostrarMensajeAsync(string titulo, string mensaje);
-    Task<bool> ConfirmarAsync(string titulo, string mensaje, string aceptar = "Sí", string cancelar = "No");
+
+    /// <summary>
+    /// Muestra un mensaje con un solo boton (Aceptar).
+    /// Por defecto es de exito; para errores o avisos se indica el tipo.
+    /// </summary>
+    Task MostrarMensajeAsync(string titulo, string mensaje, TipoDialogo tipo = TipoDialogo.Exito);
+
+    /// <summary>
+    /// Pregunta Si/No. esPeligroso = true pinta el boton de aceptar en rojo
+    /// (para eliminar, cancelar o desactivar: acciones que no se deshacen).
+    /// </summary>
+    Task<bool> ConfirmarAsync(string titulo, string mensaje, string aceptar = "Sí", string cancelar = "No",
+                              bool esPeligroso = false);
 
     /// <summary>
     /// Abre una ruta registrada, opcionalmente con parametros 

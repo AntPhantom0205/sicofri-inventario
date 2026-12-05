@@ -217,8 +217,9 @@ public partial class ClienteFormularioViewModel : ViewModelBase, IQueryAttributa
             return;
 
         bool confirmado = await Navegacion.ConfirmarAsync(
-            "Eliminar cliente",
-            $"¿Eliminar a {_clienteOriginal.Nombre}? Esta acción no se puede deshacer.");
+         "Eliminar cliente",
+         $"¿Eliminar a {_clienteOriginal.Nombre}? Esta acción no se puede deshacer.",
+         esPeligroso: true);
 
         if (!confirmado)
             return;

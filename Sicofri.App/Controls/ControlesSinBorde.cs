@@ -14,4 +14,14 @@ public class SelectorSinBorde : Picker
 /// </summary>
 public class BusquedaSinBorde : SearchBar
 {
+
 }//Fin de la clase BusquedaSinBorde
+
+
+/// <summary>
+/// Un DatePicker sin la linea (Android) ni el borde (Windows) de cada plataforma.
+/// Se usa dentro de un Border con el estilo CampoOscuro, con el icono de calendario encima.
+/// </summary>
+public class FechaSinBorde : DatePicker
+{
+}//Fin de la clase FechaSinBorde

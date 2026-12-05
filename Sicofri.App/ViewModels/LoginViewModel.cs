@@ -65,8 +65,9 @@ public partial class LoginViewModel : ViewModelBase
     private Task OlvidoContrasenaAsync()
     {
         return Navegacion.MostrarMensajeAsync(
-            "¿Olvidó su contraseña?",
-            "Solicite al Jefe que restablezca su contraseña.");
+     "¿Olvidó su contraseña?",
+     "Solicite al Jefe que restablezca su contraseña.",
+     TipoDialogo.Informacion);
     }
 
     [RelayCommand]

@@ -129,6 +129,7 @@ public partial class MisEntregasViewModel : ViewModelBase
         }
 
         await Navegacion.MostrarMensajeAsync("Llamar al cliente",
-            $"{item.Pedido.Cliente}\nTeléfono: {numero}\n\nMarque este número desde su teléfono.");
+     $"{item.Pedido.Cliente}\nTeléfono: {numero}\n\nMarque este número desde su teléfono.",
+     TipoDialogo.Informacion);
     }//Fin del metodo LlamarAsync
 }//Fin de la clase MisEntregasViewModel

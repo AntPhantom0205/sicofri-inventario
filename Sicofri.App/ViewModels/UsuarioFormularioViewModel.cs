@@ -239,9 +239,10 @@ public partial class UsuarioFormularioViewModel : ViewModelBase, IQueryAttributa
             return;
 
         bool confirmado = await Navegacion.ConfirmarAsync(
-            "Desactivar usuario",
-            $"¿Desactivar a {_usuarioOriginal.Nombre}? Ya no podrá iniciar sesión y dejará de aparecer en la lista. " +
-            "Esta acción no se puede deshacer desde la aplicación.");
+          "Desactivar usuario",
+          $"¿Desactivar a {_usuarioOriginal.Nombre}? Ya no podrá iniciar sesión y dejará de aparecer en la lista. " +
+          "Esta acción no se puede deshacer desde la aplicación.",
+          esPeligroso: true);
 
         if (!confirmado)
             return;

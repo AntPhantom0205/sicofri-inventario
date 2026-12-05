@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:system="clr-namespace:System;assembly=mscorlib"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="Sicofri.App.Views.DialogoPopup"
+               x:TypeArguments="system:Boolean"
+               Padding="0"
+               BackgroundColor="Transparent">
+
+    <!-- La tarjeta del mensaje, con los mismos colores del tema oscuro -->
+    <Border BackgroundColor="#0F3355"
+            Stroke="#5981D4FA"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 20"
+            Padding="24,26,24,20"
+            WidthRequest="320">
+        <VerticalStackLayout Spacing="12">
+
+            <!-- Circulo con el icono (verde exito, rojo error, celeste info o pregunta) -->
+            <Border x:Name="CirculoIcono"
+                    WidthRequest="64" HeightRequest="64"
+                    StrokeShape="RoundRectangle 32"
+                    StrokeThickness="0"
+                    HorizontalOptions="Center">
+                <Image x:Name="Icono"
+                       WidthRequest="34" HeightRequest="34"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <Label x:Name="LblTitulo"
+                   FontFamily="MontserratBold"
+                   FontSize="20"
+                   TextColor="White"
+                   HorizontalTextAlignment="Center" />
+
+            <Label x:Name="LblMensaje"
+                   FontSize="15"
+                   TextColor="#CFE3F0"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Botones: en un mensaje solo se ve Aceptar (ocupa todo el ancho) -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button x:Name="BtnCancelar"
+                        Style="{StaticResource BotonSecundario}"
+                        HeightRequest="46"
+                        FontSize="16"
+                        Clicked="OnCancelarClicked" />
+                <Button x:Name="BtnAceptar"
+                        Grid.Column="1"
+                        Style="{StaticResource BotonPrincipal}"
+                        HeightRequest="46"
+                        FontSize="16"
+                        Clicked="OnAceptarClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

@@ -65,6 +65,26 @@ public static class PersonalizacionControles
             HacerTransparente(handler.PlatformView, "TextControl");
 #endif
         });
+
+        DatePickerHandler.Mapper.AppendToMapping("SinBorde", (handler, view) =>
+        {
+            if (view is not FechaSinBorde)
+                return;
+#if ANDROID
+            QuitarLinea(handler.PlatformView);
+#elif WINDOWS
+            HacerTransparente(handler.PlatformView, "CalendarDatePicker");
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+
+            // Fecha en blanco; el icono de calendario de Windows se oculta porque usamos el nuestro.
+            var blanco = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.White);
+            var transparente = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
+            handler.PlatformView.Resources["CalendarDatePickerTextForeground"] = blanco;
+            handler.PlatformView.Resources["CalendarDatePickerTextForegroundSelected"] = blanco;
+            handler.PlatformView.Resources["CalendarDatePickerCalendarGlyphForeground"] = transparente;
+#endif
+        });
+
     }//Fin del metodo Aplicar
 
 #if ANDROID

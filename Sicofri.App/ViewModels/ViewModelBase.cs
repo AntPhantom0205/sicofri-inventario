@@ -47,7 +47,7 @@ public abstract partial class ViewModelBase : ObservableObject
         }
         catch (ApiException ex) when (ex.SesionExpirada && RedirigirSiSesionExpira)
         {
-            await Navegacion.MostrarMensajeAsync("Sesión expirada", ex.Message);
+            await Navegacion.MostrarMensajeAsync("Sesión expirada", ex.Message, TipoDialogo.Error);
             await Navegacion.IrALoginAsync();
         }
         catch (ApiException ex)
@@ -74,6 +74,6 @@ public abstract partial class ViewModelBase : ObservableObject
         if (alError is not null)
             alError(mensaje);
         else
-            await Navegacion.MostrarMensajeAsync("Atención", mensaje);
+            await Navegacion.MostrarMensajeAsync("Atención", mensaje, TipoDialogo.Error);
     }//Fin de la clase MostrarErrorAsync
 }//Fin de la clase ViewModelBase

@@ -162,7 +162,8 @@ public partial class DetalleViajeViewModel : ViewModelBase, IQueryAttributable
             return;
 
         bool confirmado = await Navegacion.ConfirmarAsync("Eliminar viaje",
-            $"¿Eliminar el viaje {Viaje.Numero}? Sus pedidos quedarán libres para otro viaje.");
+             $"¿Eliminar el viaje {Viaje.Numero}? Sus pedidos quedarán libres para otro viaje.",
+             esPeligroso: true);
         if (!confirmado)
             return;
 

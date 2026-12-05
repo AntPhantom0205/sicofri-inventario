@@ -114,9 +114,10 @@ public partial class DetallePedidoViewModel : ViewModelBase, IQueryAttributable
             return;
 
         bool confirmado = await Navegacion.ConfirmarAsync(
-            "Cancelar pedido",
-            $"¿Cancelar el pedido {Pedido.Numero} de {Pedido.Cliente}? " +
-            $"Los {Pedido.TotalKg:N2} kg vuelven a sus lotes. Esta acción no se puede deshacer.");
+           "Cancelar pedido",
+           $"¿Cancelar el pedido {Pedido.Numero} de {Pedido.Cliente}? " +
+           $"Los {Pedido.TotalKg:N2} kg vuelven a sus lotes. Esta acción no se puede deshacer.",
+           esPeligroso: true);
 
         if (!confirmado)
             return;

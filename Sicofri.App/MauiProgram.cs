@@ -4,6 +4,7 @@ using Sicofri.App.ViewModels;
 using Sicofri.App.Views;
 using Microsoft.Maui.Handlers;
 using Sicofri.App.Controls;
+using CommunityToolkit.Maui;
 
 namespace Sicofri.App;
 
@@ -13,9 +14,10 @@ public static class MauiProgram
     {
         var builder = MauiApp.CreateBuilder();
         builder
-            .UseMauiApp<App>()
-           .ConfigureFonts(fonts =>
-           {
+     .UseMauiApp<App>()
+     .UseMauiCommunityToolkit()
+     .ConfigureFonts(fonts =>
+     {
                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                fonts.AddFont("Montserrat-Bold.ttf", "MontserratBold");
