@@ -18,13 +18,16 @@
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="14,12" Margin="0,0,0,6">
-                <HorizontalStackLayout Spacing="10">
+                <!-- Grid y no HorizontalStackLayout: la columna * limita el ancho y el texto baja de linea -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                     <Image Source="icono_dlg_info.png" WidthRequest="20" HeightRequest="20"
                            VerticalOptions="Center" />
-                    <Label Text="Solo el Jefe y la Secretaria pueden modificar clientes."
+                    <Label Grid.Column="1"
+                           Text="Solo el Jefe y la Secretaria pueden modificar clientes."
                            FontSize="14" TextColor="White"
+                           LineBreakMode="WordWrap"
                            VerticalOptions="Center" />
-                </HorizontalStackLayout>
+                </Grid>
             </Border>
 
             <Label Text="Nombre del cliente" Style="{StaticResource EtiquetaCampo}" />

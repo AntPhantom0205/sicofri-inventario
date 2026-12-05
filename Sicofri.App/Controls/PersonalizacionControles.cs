@@ -57,12 +57,30 @@ public static class PersonalizacionControles
             BuscarVistaInterna(buscador, "search_plate")?
                 .SetBackgroundColor(Android.Graphics.Color.Transparent);
 
-            // La lupa, en el mismo celeste de los demas iconos.
+            // La lupa nativa se esconde (sin imagen y sin tamaño): dibujamos la nuestra a la izquierda,
+            // con el mismo margen que los iconos de los demas campos.
             if (BuscarVistaInterna(buscador, "search_mag_icon") is Android.Widget.ImageView lupa)
-                lupa.ImageTintList = Android.Content.Res.ColorStateList.ValueOf(
-                    Android.Graphics.Color.ParseColor("#9CCBEB"));
+            {
+                lupa.SetImageDrawable(null);
+                lupa.LayoutParameters = new Android.Widget.LinearLayout.LayoutParams(0, 0);
+            }
+
+            // Sin margenes internos: el texto empieza junto a nuestra lupa y la X queda pegada al borde.
+            if (BuscarVistaInterna(buscador, "search_edit_frame") is { } marco &&
+                marco.LayoutParameters is Android.Views.ViewGroup.MarginLayoutParams margenes)
+            {
+                margenes.LeftMargin = 0;
+                margenes.RightMargin = 0;
+                margenes.MarginStart = 0;
+                margenes.MarginEnd = 0;
+                marco.LayoutParameters = margenes;
+            }
+            buscador.SetPadding(0, 0, 0, 0);
 #elif WINDOWS
             HacerTransparente(handler.PlatformView, "TextControl");
+
+            // Windows pone su propia lupa a la derecha; se quita porque usamos la nuestra a la izquierda.
+            handler.PlatformView.QueryIcon = null;
 #endif
         });
 

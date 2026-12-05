@@ -23,6 +23,7 @@
     <Color x:Key="CelesteClaro">#9CCBEB</Color>
     <Color x:Key="Coral">#FF8A65</Color>
     <Color x:Key="AlertaClara">#EF9A9A</Color>
+    <Color x:Key="ExitoClaro">#81C784</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>

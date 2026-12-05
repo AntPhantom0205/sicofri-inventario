@@ -114,8 +114,22 @@ public partial class PedidosViewModel : ViewModelBase
 
     private Task<ResultadoPaginado<PedidoResumenDto>> ObtenerPaginaAsync(int pagina)
     {
-        return _pedidos.BuscarAsync(EstadoSeleccionado?.Estado, Busqueda, pagina, TamanoPagina);
+        return _pedidos.BuscarAsync(EstadoSeleccionado?.Estado, TextoBusqueda(), pagina, TamanoPagina);
     }//Fin del metodo ObtenerPaginaAsync
+
+    /// <summary>
+    /// "PE" o "PE-" solos todavia no son un numero de pedido: se muestran todos
+    /// (si no, la API los buscaria como nombre de cliente y no encontraria nada).
+    /// </summary>
+    private string? TextoBusqueda()
+    {
+        string texto = Busqueda.Trim();
+
+        bool soloPrefijo = texto.Equals("PE", StringComparison.OrdinalIgnoreCase)
+                        || texto.Equals("PE-", StringComparison.OrdinalIgnoreCase);
+
+        return soloPrefijo ? null : texto;
+    }//Fin del metodo TextoBusqueda
 
     //Filtros
 

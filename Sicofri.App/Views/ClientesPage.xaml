@@ -17,10 +17,16 @@
 	<Grid RowDefinitions="Auto,*" Padding="16,14,16,0" RowSpacing="8">
 
 		<VerticalStackLayout Spacing="8">
-			<Border Style="{StaticResource CampoOscuro}">
-				<controles:BusquedaSinBorde Placeholder="Buscar por nombre"
-                                            Text="{Binding Busqueda}"
-                                            SearchCommand="{Binding CargarCommand}" />
+			<Border Style="{StaticResource CampoOscuro}" Padding="14,0,4,0">
+				<Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+					<Image Source="icono_lupa.png"
+                           WidthRequest="20" HeightRequest="20"
+                           VerticalOptions="Center" />
+					<controles:BusquedaSinBorde Grid.Column="1"
+                                                Placeholder="Buscar por nombre o proveedor"
+                                                Text="{Binding Busqueda}"
+                                                SearchCommand="{Binding CargarCommand}" />
+				</Grid>
 			</Border>
 
 			<Label Text="Provincia" Style="{StaticResource EtiquetaOscura}" />
