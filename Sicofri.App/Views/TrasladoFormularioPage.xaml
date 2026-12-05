@@ -2,70 +2,121 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
+             xmlns:controles="clr-namespace:Sicofri.App.Controls"
              x:Class="Sicofri.App.Views.TrasladoFormularioPage"
              x:DataType="vm:TrasladoFormularioViewModel"
-             Title="Nuevo traslado">
+             Title="Nuevo traslado"
+             Style="{StaticResource PaginaOscura}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="600">
+        <VerticalStackLayout Padding="16,14,16,24" Spacing="6" MaximumWidthRequest="600">
 
             <!-- ===== Origen elegido por el usuario ===== -->
             <VerticalStackLayout IsVisible="{Binding OrigenElegible}" Spacing="6">
-                <Label Text="Ubicación de origen" FontSize="13" TextColor="Gray" />
-                <Picker ItemsSource="{Binding Origenes}" SelectedItem="{Binding UbicacionOrigen}" />
+                <Label Text="Ubicación de origen" Style="{StaticResource EtiquetaCampo}" />
+                <Border Style="{StaticResource CampoOscuro}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <controles:SelectorSinBorde Grid.ColumnSpan="2"
+                                                    ItemsSource="{Binding Origenes}"
+                                                    SelectedItem="{Binding UbicacionOrigen}" />
+                        <Image Grid.Column="1" Source="icono_flecha_abajo.png"
+                               WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" InputTransparent="True" />
+                    </Grid>
+                </Border>
 
-                <Label Text="Lote" FontSize="13" TextColor="Gray" />
-                <Picker ItemsSource="{Binding Lotes}" SelectedItem="{Binding LoteSeleccionado}" />
+                <Label Text="Lote" Style="{StaticResource EtiquetaCampo}" />
+                <Border Style="{StaticResource CampoOscuro}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <controles:SelectorSinBorde Grid.ColumnSpan="2"
+                                                    ItemsSource="{Binding Lotes}"
+                                                    SelectedItem="{Binding LoteSeleccionado}" />
+                        <Image Grid.Column="1" Source="icono_flecha_abajo.png"
+                               WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" InputTransparent="True" />
+                    </Grid>
+                </Border>
 
                 <Label IsVisible="{Binding SinLotes}"
                        Text="Esta ubicación no tiene lotes con existencia."
-                       FontSize="13" TextColor="{StaticResource Advertencia}" />
+                       FontSize="14" TextColor="{StaticResource Coral}" />
             </VerticalStackLayout>
 
             <!-- ===== Origen fijo (viene de Editar lote) ===== -->
             <VerticalStackLayout IsVisible="{Binding OrigenFijo}" Spacing="2">
-                <Label Text="Origen" FontSize="13" TextColor="Gray" />
-                <Label Text="{Binding TextoOrigenFijo}" FontAttributes="Bold" />
+                <Label Text="Origen" Style="{StaticResource EtiquetaCampo}" />
+                <Label Text="{Binding TextoOrigenFijo}"
+                       FontSize="17" FontAttributes="Bold"
+                       TextColor="{StaticResource CelesteClaro}" />
             </VerticalStackLayout>
 
             <Label Text="{Binding TextoDisponible}"
-                   FontSize="13"
-                   TextColor="{StaticResource Primary}" />
+                   FontSize="14"
+                   TextColor="{StaticResource TextoSuave}" />
 
             <!-- ===== Destino y cantidad ===== -->
-            <Label Text="Ubicación de destino" FontSize="13" TextColor="Gray" Margin="0,8,0,0" />
-            <Picker ItemsSource="{Binding Destinos}" SelectedItem="{Binding UbicacionDestino}" />
+            <Label Text="Ubicación de destino" Style="{StaticResource EtiquetaCampo}" Margin="0,10,0,0" />
+            <Border Style="{StaticResource CampoOscuro}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <controles:SelectorSinBorde Grid.ColumnSpan="2"
+                                                ItemsSource="{Binding Destinos}"
+                                                SelectedItem="{Binding UbicacionDestino}" />
+                    <Image Grid.Column="1" Source="icono_flecha_abajo.png"
+                           WidthRequest="20" HeightRequest="20"
+                           VerticalOptions="Center" InputTransparent="True" />
+                </Grid>
+            </Border>
 
-            <Label Text="Cantidad a trasladar (kg)" FontSize="13" TextColor="Gray" />
+            <Label Text="Cantidad a trasladar (kg)" Style="{StaticResource EtiquetaCampo}" />
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                <Entry Text="{Binding Cantidad}" Keyboard="Numeric" Placeholder="Ej.: 5" />
+                <Border Style="{StaticResource CampoOscuro}">
+                    <controles:EntradaSinBorde Text="{Binding Cantidad}"
+                                               Keyboard="Numeric"
+                                               Placeholder="Ej.: 5" />
+                </Border>
+                <!-- "Todo": pone la cantidad disponible del lote -->
                 <Button Grid.Column="1"
                         Text="Todo"
-                        Command="{Binding UsarTodoCommand}"
-                        BackgroundColor="{StaticResource FondoTarjeta}"
-                        TextColor="{StaticResource Primary}" />
+                        Style="{StaticResource BotonSecundario}"
+                        WidthRequest="90"
+                        Command="{Binding UsarTodoCommand}" />
             </Grid>
 
-            <!-- Vista previa -->
-            <Label Text="{Binding VistaPrevia}"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource Tertiary}"
-                   Margin="0,8,0,0" />
+            <!-- Vista previa: como queda el traslado, resaltada en una tarjeta -->
+            <Border BackgroundColor="#260288D1"
+                    Stroke="#5981D4FA"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14,12"
+                    Margin="0,10,0,0">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding VistaPrevia}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding VistaPrevia}" Value="{x:Null}">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{Binding VistaPrevia}"
+                       FontSize="15" FontAttributes="Bold"
+                       TextColor="White" />
+            </Border>
 
             <!-- ===== Errores y accion ===== -->
             <Label IsVisible="{Binding TieneError}"
                    Text="{Binding MensajeError}"
-                   TextColor="{StaticResource Alerta}"
+                   TextColor="{StaticResource AlertaClara}"
                    Margin="0,8,0,0" />
 
             <Button Text="Trasladar"
+                    Style="{StaticResource BotonPrincipal}"
                     Command="{Binding TrasladarCommand}"
                     IsEnabled="{Binding NoEstaOcupado}"
-                    Margin="0,12,0,0" />
+                    Margin="0,16,0,0" />
 
             <ActivityIndicator IsRunning="{Binding EstaOcupado}"
                                IsVisible="{Binding EstaOcupado}"
-                               Color="{StaticResource Primary}" />
+                               Color="White" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
