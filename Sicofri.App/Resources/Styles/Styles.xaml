@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controles="clr-namespace:Sicofri.App.Controls">
 
     <Style TargetType="ActivityIndicator">
         <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
@@ -429,6 +430,72 @@
         <Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Magenta}, Dark={StaticResource White}}" />
         <Setter Property="UnselectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
+    </Style>
+    
+    <!-- Fondo de la pantalla: degradado de azul a azul noche -->
+    <Style x:Key="PaginaOscura" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource Tertiary}" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#174A70" Offset="0" />
+                    <GradientStop Color="#0B2A45" Offset="0.5" />
+                    <GradientStop Color="#081C2E" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Tarjeta de una lista (un lote, un cliente, un pedido...) -->
+    <Style x:Key="TarjetaOscura" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#14FFFFFF" />
+        <Setter Property="Stroke" Value="#4D81D4FA" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="16,14" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <!-- Caja de un campo (busqueda, selector, texto) -->
+    <Style x:Key="CampoOscuro" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#1AFFFFFF" />
+        <Setter Property="Stroke" Value="#5981D4FA" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="12,0,10,0" />
+        <Setter Property="MinimumHeightRequest" Value="52" />
+    </Style>
+
+    <!-- Texto chico arriba de un campo o de resumen -->
+    <Style x:Key="EtiquetaOscura" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <!-- Los controles "SinBorde" (Controls/): texto blanco sobre fondo transparente -->
+    <Style TargetType="controles:EntradaSinBorde">
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style TargetType="controles:SelectorSinBorde">
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="TitleColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style TargetType="controles:BusquedaSinBorde">
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="CancelButtonColor" Value="{StaticResource CelesteClaro}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
 </ResourceDictionary>

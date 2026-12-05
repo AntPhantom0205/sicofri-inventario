@@ -82,29 +82,11 @@ public static class MauiProgram
         builder.Services.AddTransient<BitacoraEntregasViewModel>();
         builder.Services.AddTransient<NotificacionesPage>();
         builder.Services.AddTransient<NotificacionesViewModel>();
-        builder.Services.AddTransient<NotificacionesViewModel>();
         builder.Services.AddTransient<MapaClientesPage>();
         builder.Services.AddTransient<MapaClientesViewModel>();
 
-        // Las EntradaSinBorde (login) no dibujan la linea de Android ni el borde de Windows:
-        // el marco redondeado lo pone el Border que las rodea.
-        EntryHandler.Mapper.AppendToMapping("SinBorde", (handler, view) =>
-        {
-            if (view is not EntradaSinBorde)
-                return;
-
-#if ANDROID
-            handler.PlatformView.BackgroundTintList =
-                Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
-#elif WINDOWS
-            var transparente = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
-            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
-            handler.PlatformView.Resources["TextControlBackgroundFocused"] = transparente;
-            handler.PlatformView.Resources["TextControlBackgroundPointerOver"] = transparente;
-            handler.PlatformView.Resources["TextControlBorderBrushFocused"] = transparente;
-            handler.PlatformView.Resources["TextControlBorderBrushPointerOver"] = transparente;
-#endif
-        });
+        // Quita la linea/borde nativo de los controles "SinBorde" (ver Controls/PersonalizacionControles.cs).
+        PersonalizacionControles.Aplicar();
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -7,6 +7,7 @@
        Shell.BackgroundColor="{StaticResource Tertiary}"
        Shell.ForegroundColor="White"
        Shell.TitleColor="White"
+       FlyoutBackgroundColor="{StaticResource Tertiary}"
        Title="Sicofri">
 
     <!-- Encabezado del menu: logo, nombre de la app y del usuario -->
@@ -24,59 +25,118 @@
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
 
+    <!-- Como se dibuja cada opcion del menu: icono + texto; la elegida, resaltada -->
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="4,Auto,*" ColumnSpacing="16" HeightRequest="52">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter TargetName="Marca" Property="BoxView.IsVisible" Value="False" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#2E4FC3F7" />
+                                    <Setter TargetName="Marca" Property="BoxView.IsVisible" Value="True" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+                <!-- Barrita celeste a la izquierda de la opcion elegida -->
+                <BoxView x:Name="Marca" Color="{StaticResource CelesteClaro}" IsVisible="False" />
+
+                <Image Grid.Column="1"
+                       Source="{Binding FlyoutIcon}"
+                       WidthRequest="22" HeightRequest="22"
+                       Margin="12,0,0,0"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="2"
+                       Text="{Binding Title}"
+                       TextColor="White"
+                       FontSize="16"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Las acciones del menu (Cerrar sesion), en coral para distinguirlas -->
+    <Shell.MenuItemTemplate>
+        <DataTemplate x:DataType="MenuItem">
+            <Grid ColumnDefinitions="4,Auto,*" ColumnSpacing="16" HeightRequest="52" Margin="0,8,0,0">
+                <Image Grid.Column="1"
+                       Source="{Binding IconImageSource}"
+                       WidthRequest="22" HeightRequest="22"
+                       Margin="12,0,0,0"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="2"
+                       Text="{Binding Text}"
+                       TextColor="{StaticResource Coral}"
+                       FontSize="16"
+                       VerticalOptions="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
     <!-- Login: no aparece en el menú -->
     <ShellContent Route="login"
                   FlyoutItemIsVisible="False"
                   ContentTemplate="{DataTemplate views:LoginPage}" />
 
     <!-- Opciones del menú (su visibilidad se ajusta según el rol en AppShell.xaml.cs) -->
-    <FlyoutItem x:Name="ItemInicio" Title="Inicio" Route="inicio">
+    <FlyoutItem x:Name="ItemInicio" Title="Inicio" Route="inicio" Icon="icono_menu_inicio.png">
         <ShellContent ContentTemplate="{DataTemplate views:InicioPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemProductos" Title="Productos e inventario" Route="productos">
+    <FlyoutItem x:Name="ItemProductos" Title="Productos e inventario" Route="productos" Icon="icono_menu_productos.png">
         <ShellContent ContentTemplate="{DataTemplate views:ProductosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemTraslados" Title="Traslados" Route="traslados">
+    <FlyoutItem x:Name="ItemTraslados" Title="Traslados" Route="traslados" Icon="icono_menu_traslados.png">
         <ShellContent ContentTemplate="{DataTemplate views:TrasladosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemClientes" Title="Clientes" Route="clientes">
+    <FlyoutItem x:Name="ItemClientes" Title="Clientes" Route="clientes" Icon="icono_menu_clientes.png">
         <ShellContent ContentTemplate="{DataTemplate views:ClientesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemMapaClientes" Title="Mapa de clientes" Route="mapaclientes">
+    <FlyoutItem x:Name="ItemMapaClientes" Title="Mapa de clientes" Route="mapaclientes" Icon="icono_menu_mapa.png">
         <ShellContent ContentTemplate="{DataTemplate views:MapaClientesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemPedidos" Title="Pedidos" Route="pedidos">
+    <FlyoutItem x:Name="ItemPedidos" Title="Pedidos" Route="pedidos" Icon="icono_menu_pedidos.png">
         <ShellContent ContentTemplate="{DataTemplate views:PedidosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemViajes" Title="Viajes" Route="viajes">
+    <FlyoutItem x:Name="ItemViajes" Title="Viajes" Route="viajes" Icon="icono_menu_viajes.png">
         <ShellContent ContentTemplate="{DataTemplate views:ViajesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemMisEntregas" Title="Mis entregas" Route="misentregas">
+    <FlyoutItem x:Name="ItemMisEntregas" Title="Mis entregas" Route="misentregas" Icon="icono_menu_entregas.png">
         <ShellContent ContentTemplate="{DataTemplate views:MisEntregasPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemNotificaciones" Title="Notificaciones" Route="notificaciones">
+    <FlyoutItem x:Name="ItemNotificaciones" Title="Notificaciones" Route="notificaciones" Icon="icono_menu_notificaciones.png">
         <ShellContent ContentTemplate="{DataTemplate views:NotificacionesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemUsuarios" Title="Usuarios" Route="usuarios">
+    <FlyoutItem x:Name="ItemUsuarios" Title="Usuarios" Route="usuarios" Icon="icono_menu_usuarios.png">
         <ShellContent ContentTemplate="{DataTemplate views:UsuariosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion">
+    <FlyoutItem x:Name="ItemConfiguracion" Title="Configuración" Route="configuracion" Icon="icono_menu_configuracion.png">
         <ShellContent ContentTemplate="{DataTemplate views:ConfiguracionPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="Bitácora de entregas" Route="bitacoraentregas" x:Name="ItemBitacora">
+
+    <FlyoutItem x:Name="ItemBitacora" Title="Bitácora de entregas" Route="bitacoraentregas" Icon="icono_menu_bitacora.png">
         <ShellContent ContentTemplate="{DataTemplate views:BitacoraEntregasPage}" />
     </FlyoutItem>
 
     <!-- Accion (no es una pantalla) -->
-    <MenuItem Text="Cerrar sesión" Clicked="OnCerrarSesionClicked" />
+    <MenuItem Text="Cerrar sesión" IconImageSource="icono_menu_salir.png" Clicked="OnCerrarSesionClicked" />
 </Shell>
