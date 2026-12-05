@@ -27,4 +27,9 @@ public interface INavegacionService
     /// (por ejemplo, idUbicacion).
     /// </summary>
     Task IrAAsync(string ruta, IDictionary<string, object>? parametros = null);
+
+    /// <summary>
+    /// True mientras hay un cuadro de mensaje en pantalla (incluido el momento en que se cierra).
+    /// </summary>
+    bool HayDialogoAbierto { get; }
 }//Fin de la interfaz INavegacionService

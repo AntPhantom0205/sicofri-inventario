@@ -37,7 +37,7 @@ public abstract partial class ViewModelBase : ObservableObject
     /// </summary>
     protected async Task EjecutarAsync(Func<Task> accion, Action<string>? alError = null)
     {
-        if (EstaOcupado)
+        if (EstaOcupado || Navegacion.HayDialogoAbierto)
             return;
 
         EstaOcupado = true;

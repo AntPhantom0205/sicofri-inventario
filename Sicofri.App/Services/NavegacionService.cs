@@ -12,6 +12,8 @@ namespace Sicofri.App.Services;
 /// </summary>
 public class NavegacionService : INavegacionService
 {
+    public bool HayDialogoAbierto { get; private set; }
+
     public async Task IrAInicioAsync()
     {
         if (Shell.Current is AppShell shell)
@@ -54,7 +56,11 @@ public class NavegacionService : INavegacionService
     /// Muestra el cuadro encima de la pantalla actual, espera a que el usuario toque un boton
     /// y devuelve true (aceptar) o false (cancelar).
     /// </summary>
-    private static async Task<bool> MostrarAsync(DialogoPopup dialogo)
+    /// <summary>
+    /// Muestra el cuadro encima de la pantalla actual, espera a que el usuario toque un boton
+    /// y devuelve true (aceptar) o false (cancelar).
+    /// </summary>
+    private async Task<bool> MostrarAsync(DialogoPopup dialogo)
     {
         var opciones = new PopupOptions
         {
@@ -67,7 +73,17 @@ public class NavegacionService : INavegacionService
             Shadow = null
         };
 
-        var resultado = await Shell.Current.CurrentPage.ShowPopupAsync<bool>(dialogo, opciones, CancellationToken.None);
-        return resultado.Result;
+        // El Popup es una pagina modal: al cerrarse, la pantalla de atras "vuelve a aparecer"
+        // (OnAppearing) antes de que este metodo termine. Mientras dure, avisamos que hay un cuadro.
+        HayDialogoAbierto = true;
+        try
+        {
+            var resultado = await Shell.Current.CurrentPage.ShowPopupAsync<bool>(dialogo, opciones, CancellationToken.None);
+            return resultado.Result;
+        }
+        finally
+        {
+            HayDialogoAbierto = false;
+        }
     }//Fin del metodo MostrarAsync
 }//Fin de la clase NavegacionService

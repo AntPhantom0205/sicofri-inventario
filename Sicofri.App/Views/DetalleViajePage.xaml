@@ -5,94 +5,106 @@
              xmlns:modelos="clr-namespace:Sicofri.App.Models"
              x:Class="Sicofri.App.Views.DetalleViajePage"
              x:DataType="vm:DetalleViajeViewModel"
-             Title="{Binding Titulo}">
+             Title="{Binding Titulo}"
+             Style="{StaticResource PaginaOscura}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="10" MaximumWidthRequest="700">
+        <VerticalStackLayout Padding="16,14,16,24" Spacing="10" MaximumWidthRequest="700">
 
             <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
-                               Color="{StaticResource Primary}" />
+                               Color="White" />
 
             <!-- ===== Encabezado y avance ===== -->
-            <Border BackgroundColor="White" Stroke="{StaticResource FondoTarjeta}" StrokeThickness="2"
-                    StrokeShape="RoundRectangle 12" Padding="16">
+            <Border Style="{StaticResource TarjetaOscura}" Margin="0">
                 <VerticalStackLayout Spacing="6">
 
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label FontSize="22" FontAttributes="Bold" TextColor="{StaticResource Tertiary}"
-                               VerticalOptions="Center">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label TextColor="White" VerticalOptions="Center">
                             <Label.FormattedText>
                                 <FormattedString>
-                                    <Span Text="{Binding Viaje.Numero}" />
-                                    <Span Text="{Binding Viaje.Fecha, StringFormat='  ·  {0:dd/MM/yyyy}'}"
-                                          FontSize="16" FontAttributes="None" />
+                                    <Span Text="{Binding Viaje.Numero}" FontFamily="MontserratBold" FontSize="22" />
+                                    <Span Text="{Binding Viaje.Fecha, StringFormat='  •  {0:dd/MM/yyyy}'}"
+                                          FontSize="16" TextColor="{StaticResource TextoSuave}" />
                                 </FormattedString>
                             </Label.FormattedText>
                         </Label>
                         <Border Grid.Column="1"
                                 BackgroundColor="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeColor}}"
-                                StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="12,4">
+                                StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="12,4"
+                                VerticalOptions="Center">
                             <Label Text="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeTexto}}"
                                    TextColor="White" FontSize="13" FontAttributes="Bold" />
                         </Border>
                     </Grid>
 
-                    <Label Text="{Binding TextoEncargados, StringFormat='Encargados: {0}'}" FontSize="14" />
+                    <Label Text="{Binding TextoEncargados, StringFormat='Encargados: {0}'}"
+                           FontSize="15" TextColor="White" />
                     <Label Text="{Binding Viaje.CreadoPor, StringFormat='Programado por {0}'}"
-                           FontSize="13" TextColor="Gray" />
+                           FontSize="14" TextColor="{StaticResource TextoSuave}" />
 
-                    <ProgressBar Progress="{Binding Progreso}" ProgressColor="{StaticResource Exito}"
-                                 Margin="0,6,0,0" />
-                    <Label Text="{Binding TextoAvance}" FontSize="14" FontAttributes="Bold" />
+                    <ProgressBar Progress="{Binding Progreso}" ProgressColor="{StaticResource ExitoClaro}"
+                                 Margin="0,8,0,0" />
+                    <Label Text="{Binding TextoAvance}" FontSize="15" FontAttributes="Bold" TextColor="White" />
 
-                    <Label Text="{Binding TextoInicio}" FontSize="13" TextColor="Gray" />
-                    <Label Text="{Binding TextoFin}" FontSize="13" TextColor="Gray" />
+                    <Label Text="{Binding TextoInicio}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
+                    <Label Text="{Binding TextoFin}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
                 </VerticalStackLayout>
             </Border>
 
             <!-- ===== Acciones del viaje ===== -->
-            <Button Text="Iniciar viaje" IsVisible="{Binding PuedeIniciar}"
+            <Button Text="Iniciar viaje"
+                    Style="{StaticResource BotonPrincipal}"
+                    IsVisible="{Binding PuedeIniciar}"
                     Command="{Binding IniciarCommand}" IsEnabled="{Binding NoEstaOcupado}" />
 
             <!-- ===== Pedidos ===== -->
-            <Label Text="Pedidos" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Tertiary}" />
+            <Label Text="Pedidos"
+                   FontFamily="MontserratBold" FontSize="17"
+                   TextColor="{StaticResource CelesteClaro}"
+                   Margin="0,6,0,0" />
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Pedidos}" Spacing="8">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="modelos:PedidoEnViajeItem">
-                        <Border BackgroundColor="{StaticResource FondoTarjeta}" StrokeThickness="0"
-                                StrokeShape="RoundRectangle 10" Padding="12">
+                        <Border BackgroundColor="#1AFFFFFF"
+                                Stroke="#3381D4FA"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14,12">
                             <VerticalStackLayout Spacing="3">
 
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Label FontAttributes="Bold" VerticalOptions="Center">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label FontSize="15" TextColor="White" VerticalOptions="Center">
                                         <Label.FormattedText>
                                             <FormattedString>
-                                                <Span Text="{Binding Pedido.Numero}" />
-                                                <Span Text="{Binding Pedido.Cliente, StringFormat='  ·  {0}'}" />
+                                                <Span Text="{Binding Pedido.Numero}" FontAttributes="Bold"
+                                                      TextColor="{StaticResource CelesteClaro}" />
+                                                <Span Text="{Binding Pedido.Cliente, StringFormat='  •  {0}'}" />
                                             </FormattedString>
                                         </Label.FormattedText>
                                     </Label>
                                     <Border Grid.Column="1"
                                             BackgroundColor="{Binding Pedido.Estado, Converter={StaticResource EstadoPedidoColor}}"
-                                            StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,3">
+                                            StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,3"
+                                            VerticalOptions="Center">
                                         <Label Text="{Binding Pedido.Estado, Converter={StaticResource EstadoPedidoTexto}}"
                                                TextColor="White" FontSize="12" FontAttributes="Bold" />
                                     </Border>
                                 </Grid>
 
-                                <Label Text="{Binding Pedido.UbicacionDetalle}" FontSize="13" />
-                                <Label Text="{Binding TextoContacto}" IsVisible="{Binding TieneContacto}" FontSize="13" />
-                                <Label Text="{Binding TextoProductos}" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding Pedido.UbicacionDetalle}" FontSize="14" TextColor="White" />
+                                <Label Text="{Binding TextoContacto}" IsVisible="{Binding TieneContacto}"
+                                       FontSize="14" TextColor="{StaticResource TextoSuave}" />
+                                <Label Text="{Binding TextoProductos}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
                                 <Label Text="{Binding TextoEntregado}" IsVisible="{Binding TieneEntrega}"
-                                       FontSize="13" TextColor="{StaticResource Exito}" />
+                                       FontSize="14" TextColor="{StaticResource ExitoClaro}" />
 
                                 <Button Text="Marcar como entregado"
+                                        Style="{StaticResource BotonExito}"
                                         IsVisible="{Binding PuedeEntregar}"
                                         Command="{Binding EntregarCommand, Source={RelativeSource AncestorType={x:Type vm:DetalleViajeViewModel}}, x:DataType=vm:DetalleViajeViewModel}"
                                         CommandParameter="{Binding .}"
-                                        BackgroundColor="{StaticResource Exito}" TextColor="White"
-                                        Margin="0,6,0,0" />
+                                        Margin="0,8,0,0" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
@@ -100,14 +112,17 @@
             </VerticalStackLayout>
 
             <!-- ===== Modificar y eliminar (Programado) ===== -->
-            <Button Text="Modificar viaje" IsVisible="{Binding PuedeModificar}"
+            <Button Text="Modificar viaje"
+                    Style="{StaticResource BotonSecundario}"
+                    IsVisible="{Binding PuedeModificar}"
                     Command="{Binding ModificarCommand}" IsEnabled="{Binding NoEstaOcupado}"
-                    BackgroundColor="{StaticResource FondoTarjeta}" TextColor="{StaticResource Primary}"
-                    Margin="0,12,0,0" />
+                    Margin="0,16,0,0" />
 
-            <Button Text="Eliminar viaje" IsVisible="{Binding PuedeEliminar}"
+            <Button Text="Eliminar viaje"
+                    Style="{StaticResource BotonPeligro}"
+                    IsVisible="{Binding PuedeEliminar}"
                     Command="{Binding EliminarCommand}" IsEnabled="{Binding NoEstaOcupado}"
-                    BackgroundColor="{StaticResource Alerta}" TextColor="White" />
+                    Margin="0,6,0,0" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -3,77 +3,96 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
              xmlns:modelos="clr-namespace:Sicofri.App.Models"
+             xmlns:controles="clr-namespace:Sicofri.App.Controls"
              x:Class="Sicofri.App.Views.ViajeFormularioPage"
              x:DataType="vm:ViajeFormularioViewModel"
-             Title="{Binding Titulo}">
+             Title="{Binding Titulo}"
+             Style="{StaticResource PaginaOscura}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="6" MaximumWidthRequest="700">
+        <VerticalStackLayout Padding="16,14,16,24" Spacing="6" MaximumWidthRequest="700">
 
-            <Label Text="Fecha del viaje" FontSize="13" TextColor="Gray" />
-            <DatePicker Date="{Binding FechaViaje}" MinimumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+            <Label Text="Fecha del viaje" Style="{StaticResource EtiquetaCampo}" />
+            <Border Style="{StaticResource CampoOscuro}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <controles:FechaSinBorde Grid.ColumnSpan="2"
+                                             Date="{Binding FechaViaje}"
+                                             MinimumDate="{Binding Hoy}"
+                                             Format="dd/MM/yyyy" />
+                    <Image Grid.Column="1" Source="icono_calendario.png"
+                           WidthRequest="20" HeightRequest="20"
+                           VerticalOptions="Center" InputTransparent="True" />
+                </Grid>
+            </Border>
 
             <!-- ===== Encargados ===== -->
             <Label Text="Empleados encargados"
-                   FontSize="17" FontAttributes="Bold"
-                   TextColor="{StaticResource Tertiary}" Margin="0,12,0,0" />
+                   FontFamily="MontserratBold" FontSize="17"
+                   TextColor="{StaticResource CelesteClaro}" Margin="0,14,0,0" />
 
-            <Label Text="{Binding TextoEncargados}" FontSize="13" TextColor="Gray">
+            <Label Text="{Binding TextoEncargados}" FontSize="14" TextColor="{StaticResource TextoSuave}">
                 <Label.Triggers>
                     <DataTrigger TargetType="Label" Binding="{Binding EncargadosExcedidos}" Value="True">
-                        <Setter Property="TextColor" Value="{StaticResource Alerta}" />
+                        <Setter Property="TextColor" Value="{StaticResource AlertaClara}" />
                     </DataTrigger>
                 </Label.Triggers>
             </Label>
 
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Empleados}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="modelos:EmpleadoSeleccionable">
-                        <HorizontalStackLayout Spacing="4">
-                            <CheckBox IsChecked="{Binding Seleccionado}" Color="{StaticResource Primary}" />
-                            <Label Text="{Binding Nombre}" VerticalOptions="Center" />
-                        </HorizontalStackLayout>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
+            <Border Style="{StaticResource TarjetaOscura}" Padding="8,4" Margin="0,2,0,0">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Empleados}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="modelos:EmpleadoSeleccionable">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                                <CheckBox IsChecked="{Binding Seleccionado}" Color="{StaticResource CelesteClaro}" />
+                                <Label Grid.Column="1" Text="{Binding Nombre}"
+                                       FontSize="16" TextColor="White" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
 
             <!-- ===== Pedidos ===== -->
             <Label Text="Pedidos del viaje"
-                   FontSize="17" FontAttributes="Bold"
-                   TextColor="{StaticResource Tertiary}" Margin="0,12,0,0" />
+                   FontFamily="MontserratBold" FontSize="17"
+                   TextColor="{StaticResource CelesteClaro}" Margin="0,14,0,0" />
 
             <Label Text="Pedidos Armados que no están en otro viaje y no se entregan antes de la fecha del viaje."
-                   FontSize="13" TextColor="Gray" />
+                   FontSize="14" TextColor="{StaticResource TextoSuave}" />
 
             <Label IsVisible="{Binding TieneAvisoPedidos}" Text="{Binding AvisoPedidos}"
-                   TextColor="{StaticResource Advertencia}" FontAttributes="Bold" />
+                   FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Coral}" />
 
             <Label IsVisible="{Binding SinPedidos}"
                    Text="No hay pedidos disponibles para esta fecha."
-                   TextColor="{StaticResource Advertencia}" />
+                   FontSize="14" TextColor="{StaticResource Coral}" />
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Pedidos}" Spacing="6">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="modelos:PedidoSeleccionable">
-                        <Border BackgroundColor="{StaticResource FondoTarjeta}"
-                                StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="8">
+                        <Border BackgroundColor="#1AFFFFFF"
+                                Stroke="#3381D4FA"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="6,8,12,8">
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
-                                <CheckBox IsChecked="{Binding Seleccionado}" Color="{StaticResource Primary}"
+                                <CheckBox IsChecked="{Binding Seleccionado}" Color="{StaticResource CelesteClaro}"
                                           VerticalOptions="Center" />
                                 <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                    <Label FontAttributes="Bold">
+                                    <Label FontSize="15" TextColor="White">
                                         <Label.FormattedText>
                                             <FormattedString>
-                                                <Span Text="{Binding Pedido.Numero}" />
-                                                <Span Text="{Binding Pedido.Cliente, StringFormat='  ·  {0}'}" FontAttributes="None" />
+                                                <Span Text="{Binding Pedido.Numero}" FontAttributes="Bold"
+                                                      TextColor="{StaticResource CelesteClaro}" />
+                                                <Span Text="{Binding Pedido.Cliente, StringFormat='  •  {0}'}" />
                                             </FormattedString>
                                         </Label.FormattedText>
                                     </Label>
-                                    <Label FontSize="13" TextColor="Gray">
+                                    <Label FontSize="14" TextColor="{StaticResource TextoSuave}">
                                         <Label.FormattedText>
                                             <FormattedString>
                                                 <Span Text="{Binding Pedido.FechaEntrega, StringFormat='Entrega: {0:dd/MM/yyyy}'}" />
-                                                <Span Text="{Binding Pedido.TotalKg, StringFormat='  ·  {0:N2} kg'}" />
+                                                <Span Text="{Binding Pedido.TotalKg, StringFormat='  •  {0:N2} kg'}" />
                                             </FormattedString>
                                         </Label.FormattedText>
                                     </Label>
@@ -86,15 +105,16 @@
 
             <!-- ===== Guardar ===== -->
             <Label IsVisible="{Binding TieneError}" Text="{Binding MensajeError}"
-                   TextColor="{StaticResource Alerta}" Margin="0,8,0,0" />
+                   TextColor="{StaticResource AlertaClara}" Margin="0,8,0,0" />
 
             <Button Text="{Binding TextoBotonGuardar}"
+                    Style="{StaticResource BotonPrincipal}"
                     Command="{Binding GuardarCommand}"
                     IsEnabled="{Binding NoEstaOcupado}"
-                    Margin="0,12,0,0" />
+                    Margin="0,16,0,0" />
 
             <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
-                               Color="{StaticResource Primary}" />
+                               Color="White" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

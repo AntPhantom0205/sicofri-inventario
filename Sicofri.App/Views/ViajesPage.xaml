@@ -3,80 +3,98 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Sicofri.App.ViewModels"
              xmlns:modelos="clr-namespace:Sicofri.App.Models"
+             xmlns:controles="clr-namespace:Sicofri.App.Controls"
              x:Class="Sicofri.App.Views.ViajesPage"
              x:DataType="vm:ViajesViewModel"
-             Title="Viajes">
+             Title="Viajes"
+             Style="{StaticResource PaginaOscura}">
 
-    <ContentPage.ToolbarItems>
+	<ContentPage.ToolbarItems>
 		<ToolbarItem x:Name="BotonProgramar" Text="+ Programar viaje" IconImageSource="icono_agregar.png" Command="{Binding ProgramarCommand}" />
-        <ToolbarItem Text="Actualizar" IconImageSource="icono_actualizar.png" Command="{Binding CargarCommand}" />
-    </ContentPage.ToolbarItems>
+		<ToolbarItem Text="Actualizar" IconImageSource="icono_actualizar.png" Command="{Binding CargarCommand}" />
+	</ContentPage.ToolbarItems>
 
-    <Grid RowDefinitions="Auto,*" Padding="16,12,16,0" RowSpacing="8">
+	<Grid RowDefinitions="Auto,*" Padding="16,14,16,0" RowSpacing="8">
 
-        <VerticalStackLayout Spacing="6">
-            <Label Text="Estado" FontSize="13" TextColor="Gray" />
-            <Picker ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoSeleccionado}" />
-            <Label Text="{Binding Resumen}" FontSize="13" TextColor="Gray" />
-            <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
-                               Color="{StaticResource Primary}" />
-        </VerticalStackLayout>
+		<VerticalStackLayout Spacing="8">
+			<Label Text="Estado" Style="{StaticResource EtiquetaOscura}" />
+			<Border Style="{StaticResource CampoOscuro}">
+				<Grid ColumnDefinitions="*,Auto">
+					<controles:SelectorSinBorde Grid.ColumnSpan="2"
+                                                ItemsSource="{Binding Estados}"
+                                                SelectedItem="{Binding EstadoSeleccionado}" />
+					<Image Grid.Column="1" Source="icono_flecha_abajo.png"
+                           WidthRequest="20" HeightRequest="20"
+                           VerticalOptions="Center" InputTransparent="True" />
+				</Grid>
+			</Border>
+			<Label Text="{Binding Resumen}" Style="{StaticResource EtiquetaOscura}" />
+			<ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                               Color="White" />
+		</VerticalStackLayout>
 
-        <RefreshView Grid.Row="1"
+		<RefreshView Grid.Row="1"
                      IsRefreshing="{Binding EstaRefrescando}"
                      Command="{Binding CargarCommand}"
                      RefreshColor="{StaticResource Primary}">
 
-            <CollectionView ItemsSource="{Binding Viajes}"
+			<CollectionView ItemsSource="{Binding Viajes}"
                             SelectionMode="Single"
                             SelectedItem="{Binding ViajeElegido}"
                             RemainingItemsThreshold="5"
                             RemainingItemsThresholdReachedCommand="{Binding CargarMasCommand}">
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="modelos:ViajeTarjeta">
-                        <Border BackgroundColor="White"
-                                Stroke="{StaticResource FondoTarjeta}"
-                                StrokeThickness="2"
-                                StrokeShape="RoundRectangle 12"
-                                Padding="14" Margin="0,0,0,10">
-                            <VerticalStackLayout Spacing="4">
+				<CollectionView.ItemTemplate>
+					<DataTemplate x:DataType="modelos:ViajeTarjeta">
+						<Border Style="{StaticResource TarjetaOscura}">
+							<Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+								<VerticalStackLayout Spacing="4">
 
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Label FontSize="16" FontAttributes="Bold"
-                                           TextColor="{StaticResource Tertiary}" VerticalOptions="Center">
-                                        <Label.FormattedText>
-                                            <FormattedString>
-                                                <Span Text="{Binding Viaje.Numero}" />
-                                                <Span Text="{Binding Viaje.Fecha, StringFormat='  ·  {0:dd/MM/yyyy}'}"
-                                                      FontAttributes="None" />
-                                            </FormattedString>
-                                        </Label.FormattedText>
-                                    </Label>
-                                    <Border Grid.Column="1"
-                                            BackgroundColor="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeColor}}"
-                                            StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,3">
-                                        <Label Text="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeTexto}}"
-                                               TextColor="White" FontSize="12" FontAttributes="Bold" />
-                                    </Border>
-                                </Grid>
+									<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+										<Label FontSize="18" FontAttributes="Bold"
+                                               TextColor="{StaticResource CelesteClaro}" VerticalOptions="Center">
+											<Label.FormattedText>
+												<FormattedString>
+													<Span Text="{Binding Viaje.Numero}" />
+													<Span Text="{Binding Viaje.Fecha, StringFormat='  •  {0:dd/MM/yyyy}'}"
+                                                          FontSize="15" FontAttributes="None" TextColor="White" />
+												</FormattedString>
+											</Label.FormattedText>
+										</Label>
+										<Border Grid.Column="1"
+                                                BackgroundColor="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeColor}}"
+                                                StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,3"
+                                                VerticalOptions="Center">
+											<Label Text="{Binding Viaje.Estado, Converter={StaticResource EstadoViajeTexto}}"
+                                                   TextColor="White" FontSize="12" FontAttributes="Bold" />
+										</Border>
+									</Grid>
 
-                                <Label Text="{Binding TextoEncargados, StringFormat='Encargados: {0}'}" FontSize="14" />
-                                <Label Text="{Binding TextoAvance}" FontSize="13" TextColor="Gray" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
+									<Label Text="{Binding TextoEncargados, StringFormat='Encargados: {0}'}"
+                                           FontSize="15" TextColor="White" />
+									<Label Text="{Binding TextoAvance}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
+								</VerticalStackLayout>
 
-                <CollectionView.Footer>
-                    <ActivityIndicator IsRunning="{Binding CargandoMas}" IsVisible="{Binding CargandoMas}"
-                                       Color="{StaticResource Primary}" Margin="0,8,0,16" />
-                </CollectionView.Footer>
+								<Label Grid.Column="1" Text="›"
+                                       FontSize="20" FontAttributes="Bold"
+                                       TextColor="{StaticResource CelesteClaro}"
+                                       VerticalOptions="Center" />
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
 
-                <CollectionView.EmptyView>
-                    <Label Text="No hay viajes con este filtro." HorizontalOptions="Center" Margin="0,20" />
-                </CollectionView.EmptyView>
-            </CollectionView>
-        </RefreshView>
-    </Grid>
+				<CollectionView.Footer>
+					<ActivityIndicator IsRunning="{Binding CargandoMas}" IsVisible="{Binding CargandoMas}"
+                                       Color="White" Margin="0,8,0,16" />
+				</CollectionView.Footer>
+
+				<CollectionView.EmptyView>
+					<Label Text="No hay viajes con este filtro."
+                           TextColor="{StaticResource TextoSuave}"
+                           HorizontalOptions="Center" Margin="0,20" />
+				</CollectionView.EmptyView>
+			</CollectionView>
+		</RefreshView>
+	</Grid>
 </ContentPage>
