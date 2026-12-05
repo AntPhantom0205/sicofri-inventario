@@ -85,6 +85,19 @@ public static class PersonalizacionControles
 #endif
         });
 
+
+        EditorHandler.Mapper.AppendToMapping("SinBorde", (handler, view) =>
+        {
+            if (view is not EditorSinBorde)
+                return;
+#if ANDROID
+            QuitarLinea(handler.PlatformView);
+#elif WINDOWS
+            HacerTransparente(handler.PlatformView, "TextControl");
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+#endif
+        });
+
     }//Fin del metodo Aplicar
 
 #if ANDROID

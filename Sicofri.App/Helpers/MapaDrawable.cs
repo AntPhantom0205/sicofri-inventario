@@ -20,11 +20,11 @@ public record EstiloProvincia(Color Relleno, Color Texto);
 public class MapaDrawable : IDrawable
 {
     private static readonly EstiloProvincia EstiloPorDefecto =
-        new(Color.FromArgb("#E3EAF0"), Color.FromArgb("#0B2A45"));
+       new(Color.FromArgb("#24425E"), Color.FromArgb("#CFE3F0"));
 
-    private static readonly Color ColorBorde = Colors.White;
-    private static readonly Color ColorBordeSeleccion = Color.FromArgb("#0B2A45");
-    private static readonly Color ColorAgua = Color.FromArgb("#B3E5FC");
+    private static readonly Color ColorBorde = Color.FromArgb("#0B2A45");
+    private static readonly Color ColorBordeSeleccion = Colors.White;
+    private static readonly Color ColorAgua = Color.FromArgb("#1E6FA0");
 
     // Transformacion usada en el ultimo dibujo (se reutiliza para detectar toques).
     private float _escala;

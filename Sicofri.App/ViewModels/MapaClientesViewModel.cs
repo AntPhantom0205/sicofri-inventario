@@ -17,16 +17,17 @@ namespace Sicofri.App.ViewModels;
 /// </summary>
 public partial class MapaClientesViewModel : ViewModelBase
 {
-    // Escala de colores de la leyenda: 0 entregas, y tres niveles de menos a mas.
-    private static readonly Color ColorSinEntregas = Color.FromArgb("#E3EAF0");
+    // Escala de colores para fondo oscuro: sin entregas = apagado; mas entregas = mas claro.
+    private static readonly Color ColorSinEntregas = Color.FromArgb("#24425E");
     private static readonly Color[] ColoresNivel =
     {
-        Color.FromArgb("#B3D9F2"),
-        Color.FromArgb("#4FA3D9"),
-        Color.FromArgb("#01579B")
+        Color.FromArgb("#2F6E9E"),
+        Color.FromArgb("#3E9AD6"),
+        Color.FromArgb("#81D4FA")
     };
     private static readonly Color TextoOscuro = Color.FromArgb("#0B2A45");
     private static readonly Color TextoClaro = Colors.White;
+    private static readonly Color TextoApagado = Color.FromArgb("#CFE3F0");
 
     private readonly IClienteService _clientes;
     private Provincia? _seleccionada;
@@ -183,10 +184,10 @@ public partial class MapaClientesViewModel : ViewModelBase
     private static EstiloProvincia CrearEstilo(int nivel)
     {
         if (nivel == 0)
-            return new EstiloProvincia(ColorSinEntregas, TextoOscuro);
+            return new EstiloProvincia(ColorSinEntregas, TextoApagado);
 
-        // En los dos azules mas oscuros el nombre va en blanco para que se lea.
-        var texto = nivel >= 2 ? TextoClaro : TextoOscuro;
+        // Sobre el celeste mas claro (nivel 3) el nombre va oscuro; en los demas, blanco.
+        var texto = nivel == 3 ? TextoOscuro : TextoClaro;
         return new EstiloProvincia(ColoresNivel[nivel - 1], texto);
     }//Fin del metodo CrearEstilo
 

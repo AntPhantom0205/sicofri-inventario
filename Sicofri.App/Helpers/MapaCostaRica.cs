@@ -18,7 +18,7 @@ public static class MapaCostaRica
     public static readonly IReadOnlyList<ProvinciaMapa> Provincias = new List<ProvinciaMapa>
     {
         new ProvinciaMapa(
-            Provincia.SanJose, "San José", new PointF(442f, 354f),
+             Provincia.SanJose, "San José", new PointF(313f, 288f),
             new float[]
             {
                 383.6f, 206f, 387.5f, 219.7f, 396.5f, 225.8f, 400f, 238f, 395.7f, 240.8f, 392.5f, 239.7f,
@@ -46,7 +46,7 @@ public static class MapaCostaRica
                 377.8f, 204.2f, 387f, 198f
             }),
         new ProvinciaMapa(
-            Provincia.Alajuela, "Alajuela", new PointF(279f, 113f),
+           Provincia.Alajuela, "Alajuela", new PointF(258f, 110f),
             new float[]
             {
                 243.3f, 26.9f, 256.7f, 34.7f, 263.5f, 32.5f, 265.4f, 36f, 279.5f, 42f, 288.7f, 50.5f,

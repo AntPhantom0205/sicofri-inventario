@@ -25,3 +25,12 @@ public class BusquedaSinBorde : SearchBar
 public class FechaSinBorde : DatePicker
 {
 }//Fin de la clase FechaSinBorde
+
+
+/// <summary>
+/// Un Editor (texto de varias lineas) sin la linea (Android) ni el borde (Windows).
+/// Se usa dentro de un Border con el estilo CampoOscuro.
+/// </summary>
+public class EditorSinBorde : Editor
+{
+}//Fin de la clase EditorSinBorde
